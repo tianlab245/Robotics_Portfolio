@@ -703,3 +703,44 @@ img {
 .contact-more a:hover {
     border-color: var(--color-text-on-dark);
 }
+
+/* Personal projects: one wide card with the photo beside the text */
+.portfolio-personal {
+    padding-top: 1rem;
+}
+
+.project-card-wide {
+    grid-column: 1 / -1;
+}
+
+.project-card-wide .project-link {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+}
+
+.project-card-wide .project-img {
+    order: -1;
+    height: 100%;
+    max-height: 420px;
+    aspect-ratio: auto;
+    object-position: center 4%;
+}
+
+.project-card-text {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.project-card-wide .project-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+@media (max-width: 600px) {
+    .project-card-wide .project-link {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card-wide .project-img {
+        height: 320px;
+    }
+}

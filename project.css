@@ -421,6 +421,18 @@ pre code {
     color: var(--color-text-on-dark-muted);
 }
 
+/* Two portrait photos side by side (personal01.html) */
+.case-hero-media-tall {
+    grid-template-columns: 1fr 1fr;
+    max-width: 760px;
+    align-items: start;
+}
+
+.case-shot-tall img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
 .case-links {
     display: flex;
     flex-wrap: wrap;
@@ -1008,7 +1020,7 @@ pre code {
     margin: 1.5rem 0 2rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    overflow: hidden;
+    overflow-x: auto;
     background: var(--color-bg-card);
 }
 

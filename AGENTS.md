@@ -118,6 +118,8 @@ model3d.js          3D viewer for the Wavely drum cover (three.js via CDN)
 template.html       Copy this to start a new activity or project page
 projectNN.html      One project's detail page (NN = 01, 02, ...).
                     01-11 are EN1 weekly projects, 12 is Wavely.
+personalNN.html     A personal (non-course) project, e.g. personal01.html
+                    is the L1 rocket. Linked from index.html#personal.
 images/             All images, one folder per project, e.g.
                     images/wavely/hero.jpg
 ```

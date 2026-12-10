@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Personal Project 01: L1 High-Power Rocket | Piyawat Kongboonma</title>
+    <meta name="description" content="A Level 1 high-power rocket I built myself: an Onshape-designed, 3D-printed nosecone, a laser-cut plywood fin assembly, and an epoxied airframe.">
+    <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
+</head>
+<body class="case-page">
+
+    <!-- Header and Navigation Section -->
+    <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
+        <nav class="navbar">
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
+        </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- HERO (reuses the case-study blocks from project.css)          -->
+    <!-- ============================================================ -->
+    <section class="case-hero">
+        <div class="case-hero-inner">
+            <a class="proj-back on-dark" href="./index.html#personal">&larr; Personal projects</a>
+            <p class="proj-eyebrow">Personal project 01 &middot; High-power rocketry &middot; Outside of class</p>
+            <h1 class="case-title">L1 Rocket</h1>
+            <p class="case-tagline">My first high-power rocket, built from scratch.</p>
+            <p class="case-lede">A rocket for my Level 1 high-power certification. I designed and simulated it in OpenRocket, modeled the nosecone and the motor mount and fin assembly in Onshape, 3D-printed the nosecone, laser-cut the plywood fin assembly, and put it all together with epoxy. It's built but hasn't launched yet.</p>
+            <dl class="facts" data-stagger>
+                <div class="reveal"><dt>Goal</dt><dd>Build a rocket for Level 1 (L1) high-power certification</dd></div>
+                <div class="reveal"><dt>When</dt><dd>Fall 2026</dd></div>
+                <div class="reveal"><dt>Made with</dt><dd>OpenRocket, Onshape, PrusaSlicer, Prusa MK4, laser cutter, epoxy</dd></div>
+                <div class="reveal"><dt>Status</dt><dd>Built, waiting to launch</dd></div>
+            </dl>
+            <div class="case-hero-media case-hero-media-tall">
+                <figure class="case-shot case-shot-tall reveal">
+                    <img src="./images/rocket/finished.jpg" alt="The finished rocket standing upright on a workbench: a white body tube with a gray and blue 3D-printed nosecone and three plywood fins at the base." data-zoom>
+                    <figcaption>The finished rocket</figcaption>
+                </figure>
+                <figure class="case-shot case-shot-tall reveal" style="--reveal-delay: 0.12s">
+                    <img src="./images/rocket/holding-fin-can.jpg" alt="Piyawat smiling in the makerspace, holding the laser-cut plywood fin assembly with its centering rings." data-zoom>
+                    <figcaption>Dry-fitting the laser-cut fin assembly</figcaption>
+                </figure>
+            </div>
+            <div class="case-links reveal">
+                <a href="https://sedstufts.notion.site/L1-2-Rocket-Instructions-66860b859a214d438c67b077f28083b8" target="_blank" rel="noopener" class="case-link">Build guide I followed <span aria-hidden="true">&nearr;</span></a>
+                <span class="case-link-note">Tufts SEDS L1/L2 rocket instructions</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BODY: sticky contents on the left, sections right             -->
+    <!-- ============================================================ -->
+    <div class="case-layout">
+        <aside class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+                <li><a href="#why">Why L1</a></li>
+                <li><a href="#design">OpenRocket design</a></li>
+                <li><a href="#nosecone">The nosecone</a></li>
+                <li><a href="#fins">Fin assembly</a></li>
+                <li><a href="#assembly">Epoxy and assembly</a></li>
+                <li><a href="#learned">What I learned</a></li>
+            </ol>
+        </aside>
+
+        <div class="case-body">
+
+            <!-- ==================== 01 WHY ==================== -->
+            <section class="case-section" id="why">
+                <p class="case-num">01 &mdash; Why L1</p>
+                <h2 class="proj-header">A rocket I built myself</h2>
+                <div class="proj-desc">
+                    <p>To buy high-power rocket motors and launch high-power rockets, you need a certification from the National Association of Rocketry or Tripoli. There are three levels, and Level 1 is the first. One of the rules is that you have to build the rocket yourself.</p>
+                    <p>This wasn't part of a class. I followed the Tufts SEDS L1/L2 build guide step by step: design the parts in CAD, model and print the nosecone, laser-cut the fin assembly, epoxy it together, and prepare the body tube.</p>
+                </div>
+            </section>
+
+            <!-- ==================== 02 DESIGN ==================== -->
+            <section class="case-section" id="design">
+                <p class="case-num">02 &mdash; OpenRocket design</p>
+                <h2 class="proj-header">Designing and simulating it first</h2>
+                <div class="proj-desc">
+                    <p>Before building anything, I designed the rocket in OpenRocket. It's a single-stage rocket with an ogive nosecone, a 3.1 in cardboard body tube, three trapezoidal birch fins, and a 36 in parachute. It's built around a 29 mm Cesaroni H170 motor (217H170-14A reload). OpenRocket checks the design and simulates the flight, so I could see how high it would go and how fast it would come down before cutting any parts.</p>
+                </div>
+
+                <h3 class="case-subhead">The design</h3>
+                <div class="peg-table reveal">
+                <table class="data-table">
+                    <thead><tr><th>Part</th><th>Design</th><th>Size</th><th>Mass</th></tr></thead>
+                    <tbody>
+                        <tr><td>Nosecone</td><td>Ogive</td><td>5.9 in long, 3.1 in wide</td><td>300 g</td></tr>
+                        <tr><td>Body tube</td><td>Cardboard</td><td>34.0 in long, 3.1 in wide</td><td>221 g</td></tr>
+                        <tr><td>Fins (3)</td><td>Trapezoidal, birch, 0.236 in thick</td><td>4 in root, 1 in tip, 3.2 in span</td><td>&mdash;</td></tr>
+                        <tr><td>Fin assembly</td><td>Motor mount, rings and fins</td><td>&mdash;</td><td>300 g</td></tr>
+                        <tr><td>Parachute</td><td>LOC/Precision 36 in nylon, 10 lines</td><td>Opens at 300 ft (91 m)</td><td>160 g</td></tr>
+                        <tr><td>Motor</td><td>Cesaroni 217H170-14A (H class)</td><td>29 mm &times; 231 mm</td><td>&mdash;</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <h3 class="case-subhead">Simulated flight</h3>
+                <div class="spec-grid" data-stagger>
+                    <div class="spec reveal"><span>Max altitude</span><strong>About 624 m (2,050 ft)</strong></div>
+                    <div class="spec reveal"><span>Max speed</span><strong>155 m/s (Mach 0.46)</strong></div>
+                    <div class="spec reveal"><span>Time to apogee</span><strong>10.2 s</strong></div>
+                    <div class="spec reveal"><span>Speed leaving the 7 ft rail</span><strong>27.6 m/s</strong></div>
+                    <div class="spec reveal"><span>Landing speed</span><strong>6.1 m/s</strong></div>
+                    <div class="spec reveal"><span>Total flight time</span><strong>About 67 s</strong></div>
+                </div>
+
+                <div class="proj-img-container">
+                    <img src="./images/rocket/openrocket-sim.png" alt="OpenRocket graph of the simulated flight: altitude rises to about 636 m at around 10 seconds, then falls until the parachute opens at about 91 m and the rocket lands at about 68 seconds. Vertical speed peaks near 160 m/s right after motor burnout.">
+                </div>
+                <p class="figure-note">OpenRocket simulation of the flight: altitude (blue), vertical speed (yellow) and acceleration (orange) over time. These are simulated numbers, not measurements. The rocket hasn't flown yet.</p>
+            </section>
+
+            <!-- ==================== 03 NOSECONE ==================== -->
+            <section class="case-section" id="nosecone">
+                <p class="case-num">03 &mdash; Nosecone</p>
+                <h2 class="proj-header">Modeled in Onshape, printed in PLA</h2>
+                <div class="proj-desc">
+                    <p>I learned Onshape for this project and used it to model the nosecone. Then I sliced it in PrusaSlicer for an Original Prusa MK4. With the standard MK4 profile, the print would have taken 19 h 4 min. With the input-shaper profile (MK4IS), it dropped to 9 h 58 min, so I used that one. It's still a big print, using about 330 g of filament. The finished nosecone is gray, with a blue shoulder that fits into the body tube.</p>
+                </div>
+
+                <div class="spec-grid" data-stagger>
+                    <div class="spec reveal"><span>Printer</span><strong>Prusa MK4 (input shaper), 0.4 mm nozzle</strong></div>
+                    <div class="spec reveal"><span>Profile</span><strong>0.15 mm SPEED</strong></div>
+                    <div class="spec reveal"><span>Material</span><strong>PLA</strong></div>
+                    <div class="spec reveal"><span>Infill</span><strong>40%</strong></div>
+                    <div class="spec reveal"><span>Estimated print time</span><strong>9 h 58 min (vs. 19 h 4 min)</strong></div>
+                    <div class="spec reveal"><span>Filament</span><strong>About 331 g</strong></div>
+                </div>
+
+                <div class="proj-img-container">
+                    <img src="./images/rocket/slicer.jpg" alt="PrusaSlicer showing the sliced nosecone on the Prusa MK4 build plate, with print time and filament use for each feature type.">
+                </div>
+                <p class="figure-note">The nosecone in PrusaSlicer, with supports and a brim.</p>
+
+                <div class="proj-gallery">
+                    <img src="./images/rocket/nosecone.jpg" alt="The printed nosecone standing on a workbench: a smooth gray cone over a blue shoulder." loading="lazy">
+                    <img src="./images/rocket/nosecone-shoulder.jpg" alt="Close-up of the nosecone's blue shoulder and base, held in a hand." loading="lazy">
+                </div>
+            </section>
+
+            <!-- ==================== 03 FIN ASSEMBLY ==================== -->
+            <section class="case-section" id="fins">
+                <p class="case-num">04 &mdash; Fin assembly</p>
+                <h2 class="proj-header">Laser-cut plywood that slots together</h2>
+                <div class="proj-desc">
+                    <p>The motor mount and fin assembly was also designed in Onshape. I exported four parts as DXF files for the laser cutter: the fins, a top ring, a center ring and a bottom ring. They were cut from a plywood sheet, with slots so the fins lock into the rings. Before gluing anything, I slotted the parts together to check that they fit.</p>
+                </div>
+
+                <div class="proj-img-container">
+                    <img src="./images/rocket/laser-cutting.jpg" alt="Inside the laser cutter: a plywood sheet with centering rings and fin shapes cut out, and the laser head beside it.">
+                </div>
+                <p class="figure-note">The fins and centering rings being cut from one plywood sheet.</p>
+
+                <div class="proj-gallery">
+                    <img src="./images/rocket/fin-can-front.jpg" alt="The dry-fit fin assembly standing on its fins, with centering rings stacked along the fins." loading="lazy">
+                    <img src="./images/rocket/fin-can-back.jpg" alt="Another view of the dry-fit fin assembly, showing how the fins pass through the slots in the rings." loading="lazy">
+                    <img src="./images/rocket/fin-can-side.jpg" alt="The fin assembly lying on its side, showing the centering rings and fin tabs." loading="lazy">
+                </div>
+            </section>
+
+            <!-- ==================== 04 ASSEMBLY ==================== -->
+            <section class="case-section" id="assembly">
+                <p class="case-num">05 &mdash; Epoxy and assembly</p>
+                <h2 class="proj-header">Woodworking and epoxy</h2>
+                <div class="proj-desc">
+                    <p>This was my first time working with epoxy. I sanded the plywood parts and epoxied the fins and centering rings together, then added an eye bolt to the assembly. The fin assembly then went into the body tube, with the fins coming out through slots, and the nosecone went on top.</p>
+                </div>
+
+                <div class="proj-img-container">
+                    <img src="./images/rocket/epoxy.jpg" alt="The fin assembly after epoxying, lying on sandpaper, with glue fillets where the rings meet the fins and an eye bolt at one end.">
+                </div>
+                <p class="figure-note">The fin assembly with the epoxy joints and the eye bolt.</p>
+            </section>
+
+            <!-- ==================== 05 LEARNED ==================== -->
+            <section class="case-section" id="learned">
+                <p class="case-num">06 &mdash; What I learned</p>
+                <h2 class="proj-header">New skills, and what's next</h2>
+                <div class="proj-desc">
+                    <p>This project was a lot of fun, and it was bigger than anything I'd built on my own before. I learned new tools at every step:</p>
+                </div>
+                <ul class="chips">
+                    <li>OpenRocket</li><li>Flight simulation</li><li>Onshape CAD</li><li>DXF export</li><li>PrusaSlicer</li><li>3D printing large parts</li><li>Laser cutting</li><li>Epoxy</li><li>Woodworking</li><li>Rocketry</li>
+                </ul>
+
+                <div class="callout callout-soft reveal">
+                    <p class="callout-label">Next</p>
+                    <p>Launch this rocket to earn my L1 certification, then build a Level 2 rocket.</p>
+                </div>
+            </section>
+
+            <nav class="proj-pager" aria-label="More projects">
+                <a class="prev" href="./project12.html"><span>&larr; Course final project</span><strong>Wavely</strong></a>
+                <a class="next" href="./index.html#personal"><span>Back to &rarr;</span><strong>Personal projects</strong></a>
+            </nav>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -208,6 +208,8 @@ model3d.js          Interactive 3D model of the Wavely drum cover (three.js)
 template.html       Starting point for a new project page
 projectNN.html      One project's page (project01 to project11 are EN1
                     weekly projects; project12 is Wavely, the final project)
+personalNN.html     Personal projects done outside of class (personal01 is
+                    the L1 rocket), shown in the "Personal projects" section
 images/             All images, in one folder per project (images/wavely/...)
 images/wavely/3d/   The drum cover's 3D model data, from the Wavely repo
 ```
@@ -223,9 +225,9 @@ Big multi-week projects can use the **case-study blocks** that
 timeline that fills as you scroll, and an interactive 3D model. They live
 in `project.css` under "CASE STUDY BLOCKS". Weekly projects don't need them.
 
-The home page is set up so a second group of cards (for example
-**Personal projects**) can be added later: copy the `section-heading` +
-`<section class="portfolio">` pair in `index.html` and change the text.
+Projects done outside of class go in the **Personal projects** section of
+`index.html` (`#personal`) and are named `personal01.html`, `personal02.html`,
+and so on.
 
 ## Adding a new activity or project
 
