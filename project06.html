@@ -1,55 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 6: Simple Car with Motion Sensor</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project 06: IMU Sensor | Piyawat Kongboonma</title>
+    <meta name="description" content="Controlling a motor by turning the hub and pressing a force sensor.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
 </head>
 <body>
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Project Information -->
     <div class="proj-container">
-
-        <h1 class='proj-header'>Project Portfolio</h1>
+        <a class="proj-back" href="./index.html#work">&larr; All projects</a>
+        <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project 06</p>
+        <h1 class="proj-header">IMU Sensor</h1>
+        <p class="proj-summary">Controlling a motor by turning the hub and pressing a force sensor.</p>
 
         <div class="proj-img-container">
-            <img src="./images/simple_car/hero.jpeg" alt="LEGO Spike Prime car with two blue driving wheels, the hub in the middle, and a white sensor mounted on the front.">
-        </div>
-
-        <h2 class='proj-header'>Project 6: Simple Car with Motion Sensor</h2>
-
-        <div class="proj-desc">
-            <p><strong>Objective:</strong> Build something that can turn and also connect with Bluetooth.</p>
-            <p>For this project, I built a simple LEGO car that drives forward until its sensor detects an object in front of it. Every time it detects an object, the car makes a sound and turns, showing the letter "T" (for turning) on the hub, the heart of the car. I coded the car using CodeRobots.ai.</p>
-            <p>The challenge in this project was finding a way to get the code to be generated the way I prompted it. I had to go through multiple trials of code before achieving the end product.</p>
-        </div>
-
-        <div class="proj-gallery">
-            <img src="./images/simple_car/front-view.jpeg" alt="Front view of the car showing the sensor mounted on a pink beam below the hub.">
-            <img src="./images/simple_car/side-view.jpeg" alt="Side view of the car showing a wheel motor, the hub, and the front sensor.">
-            <img src="./images/simple_car/rear-view.jpeg" alt="Rear view of the car showing the two wheel motors on either side of the hub.">
+            <img src="./images/imu_sensor/hero.jpeg" alt="Top-down view of a LEGO Spike Prime hub connected by cables to a motor and sensor, with a set of black gears attached.">
         </div>
 
         <div class="proj-desc">
-            <p>Here is part of the code and my conversation with the AI assistant in CodeRobots.ai.</p>
+            <p>This lesson was about learning how to use the Spike Prime sensors, as a first step toward a future project I'm working on: an astronaut tool.</p>
+            <p>When the hub turns right, the motor turns clockwise. When the hub turns left, the motor turns counterclockwise. The motor spins when the force sensor is pressed.</p>
+        </div>
+
+        <div class="proj-desc">
+            <p>Here is my CodeRobots.ai session for this lesson.</p>
         </div>
 
         <div class="proj-img-container">
-            <img src="./images/simple_car/code-screenshot.png" alt="Screenshot of the CodeRobots.ai editor with Python code that drives the car forward showing F, checks the distance sensor, and stops when an object is close, next to the AI chat used to generate and revise the code.">
+            <img src="./images/imu_sensor/code-screenshot.png" alt="Screenshot of the CodeRobots.ai editor with code using the hub's roll sensor and a force sensor to control a motor, the live sensor readings, and the AI chat about displaying R or L with a different beep for each direction.">
         </div>
 
         <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/tGU1HZy5uzE" title="Simple car with motion sensor demonstration video" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/roHgZoz584o" title="IMU sensor and force sensor demonstration video" allowfullscreen></iframe>
         </div>
+        <nav class="proj-pager" aria-label="More projects">
+            <a class="prev" href="./project05.html"><span>&larr; Previous</span><strong>Square Drawing Robot</strong></a>
+            <a class="next" href="./project07.html"><span>Next &rarr;</span><strong>Astronaut Tool</strong></a>
+        </nav>
 
     </div>
     <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>

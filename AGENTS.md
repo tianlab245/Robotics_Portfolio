@@ -75,6 +75,7 @@ Use:
 - HTML
 - CSS
 - existing site conventions
+- the two existing scripts (`site.js`, `model3d.js`) for effects
 
 Do not introduce:
 
@@ -104,16 +105,21 @@ what is happening.
 ## File map
 
 ```text
-index.html          Home page: intro + grid of cards linking to every page
+index.html          Home page: intro, 3D model, featured Wavely section,
+                    grid of cards linking to every project, contact
+about.html          About me page (bio, how I work, skills, project strip)
 index.css           Styles for index.html only
-project.css         Shared styles for every activity/project detail page
-theme.css           Shared color/font variables, imported by both CSS files
+project.css         Shared styles for every project page, plus the
+                    case-study blocks (Wavely) and the About page
+theme.css           Shared color/font variables, header, footer, tags,
+                    scroll-reveal and 3D-viewer styles; imported by both
+site.js             Small shared scroll effects (see "JavaScript" below)
+model3d.js          3D viewer for the Wavely drum cover (three.js via CDN)
 template.html       Copy this to start a new activity or project page
-activityNN.html     One in-class activity's detail page (NN = 01, 02, ...)
-projectNN.html      One project's detail page (NN = 01, 02, ...)
-images/             All images. Named to match their page, e.g.
-                    images/project04.png is the card/hero image for
-                    project04.html
+projectNN.html      One project's detail page (NN = 01, 02, ...).
+                    01-11 are EN1 weekly projects, 12 is Wavely.
+images/             All images, one folder per project, e.g.
+                    images/wavely/hero.jpg
 ```
 
 Numbers are always two digits (`01`, not `1`) so filenames sort correctly.
@@ -244,6 +250,38 @@ aspect ratio responsively.
 
 Do not download YouTube videos or store video files in this repository when an
 embed is appropriate.
+
+### Case-study blocks (big projects only)
+
+`project12.html` (Wavely) is a long case study. Its blocks are in
+`project.css` under "CASE STUDY BLOCKS": `.case-hero`, `.facts`,
+`.case-layout` + `.toc` (sticky contents list; each `.case-section` needs
+an `id` that a `.toc` link points to), `.role-cards`, `.steps`,
+`.compare`, `.callout`, `.diagram`, `.subsystems`, `.bands`,
+`.peg-table`/`.data-table`, `.spec-grid`, `.process`, `.findings`,
+`.timeline` (its line fills as you scroll), `.team` and `.chips`. Reuse
+them for another multi-week project; don't add them to weekly pages.
+
+### 3D model viewer
+
+`model3d.js` turns any element with
+`data-model3d="./images/wavely/3d/drum-cover.json"` into an interactive
+three.js view. Pages that use it need the `importmap` and module script
+shown in `index.html`'s `<head>`. Keep a fallback `<img class="model-fallback">`
+inside the element. `data-explode="scroll"` or `"hover"` lifts the parts
+apart. The JSON is the team's own CAD from the Wavely repository
+(`src/percussion/hardware/preview.html`); don't replace it with
+downloaded models.
+
+### JavaScript
+
+The student asked for scroll interactions and 3D, so the site has two
+small scripts. `site.js` adds: fade-up reveals (`.reveal`, applied
+automatically to common project blocks), the header style on scroll, the
+top progress bar, count-up numbers (`data-count`), the timeline fill,
+the table-of-contents highlight, gentle parallax (`data-parallax`) and a
+click-to-enlarge photo viewer. All content must stay readable without
+JavaScript and with reduced motion. Don't add more libraries.
 
 ### New kinds of blocks
 

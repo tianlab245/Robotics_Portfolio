@@ -1,103 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 7: Square Drawing Robot</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project 07: Astronaut Tool | Piyawat Kongboonma</title>
+    <meta name="description" content="An ergonomic, glove-friendly tool that screws and unscrews bolts.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
 </head>
 <body>
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Project Information -->
     <div class="proj-container">
-
-        <h1 class='proj-header'>Project Portfolio</h1>
+        <a class="proj-back" href="./index.html#work">&larr; All projects</a>
+        <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project 07</p>
+        <h1 class="proj-header">Astronaut Tool</h1>
+        <p class="proj-summary">An ergonomic, glove-friendly tool that screws and unscrews bolts.</p>
 
         <div class="proj-img-container">
-            <img src="./images/squaredrawing/hero.jpeg" alt="LEGO Spike Prime drawing robot with a marker held upright by a rubber band between two blue drive wheels, next to the hub.">
+            <img src="./images/astronaut_tools/hero.jpeg" alt="LEGO Spike Prime astronaut tool with a blue rectangular handle frame, the hub on top, and a motor driving a gear train that turns two axles at the front.">
         </div>
 
-        <h2 class='proj-header'>Project 7: Square Drawing Robot</h2>
-
         <div class="proj-desc">
-            <p><strong>Objective:</strong> For a square drawing competition, build a robot that draws a "perfect" square and comes back to its starting position.</p>
-            <p>I had to change my design many times because I didn't consider the center of rotation until I had completed my first design. I figured out that the pen should be exactly at the center of rotation. This makes the square as accurate as possible and keeps the pen from drawing extra marks that are not part of the square.</p>
-            <p>I ended up using the hub's yaw value (the angle it has turned) so the robot can run on any surface and still turn 90 degrees.</p>
+            <p><strong>Objective:</strong> Create an ergonomic tool that can unscrew and screw two bolts, as shown in the video below.</p>
+            <p>I incorporated the force sensor and the button on the hub to determine whether to screw up or down. The design also uses a gear train to increase the speed of the screwing, and it is meant to be compatible with both the left and right hand.</p>
+            <p>One of the most difficult parts was finding a way to make the design ergonomic and compatible with a large glove. All in all, it was a very fun project because we got to discover how to use all the sensors.</p>
         </div>
 
         <div class="proj-gallery">
-            <img src="./images/squaredrawing/pen-mount.jpeg" alt="Back view of the robot showing the marker mounted in the middle, between the two drive wheels.">
-            <img src="./images/squaredrawing/overhead-view.jpeg" alt="Overhead view of the robot showing the marker, the hub, and the small front wheel.">
-            <img src="./images/squaredrawing/top-view.jpeg" alt="Top-down view of the robot showing the drive wheels, hub, and marker holder.">
-        </div>
-
-        <div class="proj-desc">
-            <p>Here is my CodeRobots.ai session, followed by the final code.</p>
-        </div>
-
-        <div class="proj-img-container">
-            <img src="./images/squaredrawing/code-screenshot.png" alt="Screenshot of the CodeRobots.ai editor with the square-drawing code, next to the AI chat explaining that the right motor is on port C and that the robot turns left until the gyro measures a 90 degree change.">
+            <img src="./images/astronaut_tools/held-in-hand.jpeg" alt="Hand holding the tool through its blue frame handle, with the gear train and axles pointing up.">
+            <img src="./images/astronaut_tools/force-sensor-grip.jpeg" alt="Close-up of fingers wrapped around the handle, with the thumb next to the force sensor mounted inside the frame.">
+            <img src="./images/astronaut_tools/grip-side-view.jpeg" alt="Side view of a hand gripping the tool, with the hub above the handle and the axles pointing down.">
+            <img src="./images/astronaut_tools/gear-train.jpeg" alt="Close-up of the gear train connecting the motor to the gear that turns the two axles.">
+            <img src="./images/astronaut_tools/top-view.jpeg" alt="Top-down view of the whole tool showing the frame, hub, force sensor, motor, and gear train.">
         </div>
 
         <div class="proj-code">
             <h3>Code:</h3>
             <pre><code>
-# Setup: left drive motor on port A, right drive motor on port C.
-# The front wheel rolls freely and is not part of the motor pair.
-from hub import port, motion_sensor
-import runloop
-import motor_pair
+# Setup: force sensor on port B, motor on port D.
+# Left hub button selects clockwise; right selects anticlockwise.
 
-# Adjust the side length and speeds for your robot.
-SIDE_DEGREES = 230       # Motor rotation for each side of the square.
-DRIVE_SPEED = 100        # Driving speed in degrees per second.
-TURN_SPEED = 50         # Slower turning helps limit overshoot.
-TURN_TARGET = 900        # 90 degrees of yaw change, in decidegrees.
+from hub import port, button, light_matrix, sound
+import runloop
+import motor
+import force_sensor
+
+MOTOR_SPEED = 800  # Faster speed in degrees per second.
 
 async def main():
-    # Connect the two drive motors as a pair.
-    motor_pair.pair(motor_pair.PAIR_1, port.A, port.C)
+    # Start stopped, with no direction selected.
+    direction = 0
+    shown_direction = 0
+    await light_matrix.write("X")
 
-    # Trace four sides, starting from the bottom right and facing up.
-    for side in range(4):
-        # Drive one side before making the next left turn.
-        await motor_pair.move_for_degrees(
-            motor_pair.PAIR_1,
-            SIDE_DEGREES,
-            0,
-            velocity=DRIVE_SPEED
-        )
+    while True:
+        # Select a direction with a hub button.
+        if button.pressed(button.LEFT):
+            direction = 1
+        elif button.pressed(button.RIGHT):
+            direction = -1
 
-        # Set the current direction to zero before this turn.
-        motion_sensor.reset_yaw(0)
-        await runloop.sleep_ms(100)
+        # Run only while the force sensor is pressed.
+        if force_sensor.pressed(port.B) and direction != 0:
+            if direction == 1:
+                motor.run(port.D, MOTOR_SPEED)
 
-        # Turn left and keep checking how far yaw has changed.
-        motor_pair.move_tank(motor_pair.PAIR_1, -TURN_SPEED, TURN_SPEED)
-        while abs(motion_sensor.tilt_angles()[0]) &lt; TURN_TARGET:
-            await runloop.sleep_ms(5)
+                # Clockwise shows the down arrow.
+                if shown_direction != 1:
+                    light_matrix.show_image(light_matrix.IMAGE_ARROW_S)
+                    shown_direction = 1
+                    await sound.beep(880, 120, 100)
+            else:
+                motor.run(port.D, -MOTOR_SPEED)
 
-        # Stop turning before driving the next side.
-        motor_pair.stop(motor_pair.PAIR_1)
+                # Anticlockwise shows the up arrow.
+                if shown_direction != -1:
+                    light_matrix.show_image(light_matrix.IMAGE_ARROW_N)
+                    shown_direction = -1
+                    await sound.beep(440, 120, 100)
+        else:
+            # Stop the motor and show X when it is not turning.
+            motor.stop(port.D)
+            if shown_direction != 0:
+                await light_matrix.write("X")
+                shown_direction = 0
 
-    # Free the motor ports after the fourth turn.
-    motor_pair.unpair(motor_pair.PAIR_1)
+        # Pause briefly before checking the controls again.
+        await runloop.sleep_ms(20)
 
 runloop.run(main())
 
 </code></pre></div>
 
         <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/0h4XMoOfuGw" title="Square drawing robot demonstration video" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/f2i2KaD03hE" title="Astronaut tool screwing and unscrewing bolts demonstration video" allowfullscreen></iframe>
         </div>
+        <nav class="proj-pager" aria-label="More projects">
+            <a class="prev" href="./project06.html"><span>&larr; Previous</span><strong>IMU Sensor</strong></a>
+            <a class="next" href="./project08.html"><span>Next &rarr;</span><strong>Robotic Arm</strong></a>
+        </nav>
 
     </div>
     <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>

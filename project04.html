@@ -1,46 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 4: Top Spinner</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project 04: Simple Car with Motion Sensor | Piyawat Kongboonma</title>
+    <meta name="description" content="A LEGO car that makes a sound and turns when it detects an object.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
 </head>
 <body>
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Project Information -->
     <div class="proj-container">
-
-        <h1 class='proj-header'>Project Portfolio</h1>
+        <a class="proj-back" href="./index.html#work">&larr; All projects</a>
+        <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project 04</p>
+        <h1 class="proj-header">Simple Car with Motion Sensor</h1>
+        <p class="proj-summary">A LEGO car that makes a sound and turns when it detects an object.</p>
 
         <div class="proj-img-container">
-            <img src="./images/top_spinner/hero.jpeg" alt="Finished LEGO Spike Prime spinning top with a blue rounded body and a metal gear axle.">
+            <img src="./images/simple_car/hero.jpeg" alt="LEGO Spike Prime car with two blue driving wheels, the hub in the middle, and a white sensor mounted on the front.">
         </div>
 
-        <h2 class='proj-header'>Project 4: Top Spinner</h2>
-
         <div class="proj-desc">
-            <p>For this project, I used the LEGO Spike Prime set to build a motorized spinning top. Through this build, I learned about gear ratio, and how to use a gear train with a 1:1 rotation axis. This setup lets the gear train produce a very high gear ratio, as seen in the photos below.</p>
+            <p><strong>Objective:</strong> Build something that can turn and also connect with Bluetooth.</p>
+            <p>For this project, I built a simple LEGO car that drives forward until its sensor detects an object in front of it. Every time it detects an object, the car makes a sound and turns, showing the letter "T" (for turning) on the hub, the heart of the car. I coded the car using CodeRobots.ai.</p>
+            <p>The challenge in this project was finding a way to get the code to be generated the way I prompted it. I had to go through multiple trials of code before achieving the end product.</p>
         </div>
 
         <div class="proj-gallery">
-            <img src="./images/top_spinner/gear-train.jpeg" alt="Spike Prime hub and motor connected to a black gear train that drives the spinner.">
-            <img src="./images/top_spinner/meshing-gears.jpeg" alt="Close-up of two equal-size gears meshing on the 1:1 rotation axis, mounted to the motor.">
-            <img src="./images/top_spinner/underside.jpeg" alt="Underside view of the gear train and wheels supporting the spinner mechanism.">
-            <img src="./images/top_spinner/assembly.jpeg" alt="Hand holding the wheeled chassis and frame used to build the spinner.">
+            <img src="./images/simple_car/front-view.jpeg" alt="Front view of the car showing the sensor mounted on a pink beam below the hub.">
+            <img src="./images/simple_car/side-view.jpeg" alt="Side view of the car showing a wheel motor, the hub, and the front sensor.">
+            <img src="./images/simple_car/rear-view.jpeg" alt="Rear view of the car showing the two wheel motors on either side of the hub.">
+        </div>
+
+        <div class="proj-desc">
+            <p>Here is part of the code and my conversation with the AI assistant in CodeRobots.ai.</p>
+        </div>
+
+        <div class="proj-img-container">
+            <img src="./images/simple_car/code-screenshot.png" alt="Screenshot of the CodeRobots.ai editor with Python code that drives the car forward showing F, checks the distance sensor, and stops when an object is close, next to the AI chat used to generate and revise the code.">
         </div>
 
         <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/YapZRiznpfI" title="Top Spinner demonstration video" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/tGU1HZy5uzE" title="Simple car with motion sensor demonstration video" allowfullscreen></iframe>
         </div>
+        <nav class="proj-pager" aria-label="More projects">
+            <a class="prev" href="./project03.html"><span>&larr; Previous</span><strong>Spirograph</strong></a>
+            <a class="next" href="./project05.html"><span>Next &rarr;</span><strong>Square Drawing Robot</strong></a>
+        </nav>
 
     </div>
     <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>

@@ -194,20 +194,38 @@ instructor, or a recruiter.
 ## How the site is organized
 
 ```
-index.html          Home page — intro + a grid of cards, one per activity/project
+index.html          Home page: intro, 3D model, featured Wavely section,
+                    grid of course-project cards, contact
+about.html          About me: bio, how I work, skills, all projects at a glance
 index.css           Styles just for the home page
-project.css         Shared styles for every activity/project detail page
-theme.css           Colors/fonts used by both stylesheets, in one place
-template.html       Starting point for a new activity or project page
-activityNN.html     One in-class activity's page (e.g. activity01.html)
-projectNN.html      One project's page (e.g. project01.html)
-images/             All images, named to match their page (e.g. project04.png)
+project.css         Shared styles for every project page, the Wavely
+                    case-study blocks and the About page
+theme.css           Colors/fonts plus the shared header, footer, tags and
+                    3D-viewer styles, in one place
+site.js             Small scroll effects used on every page (fade-ins,
+                    progress bar, counters, timeline, photo viewer)
+model3d.js          Interactive 3D model of the Wavely drum cover (three.js)
+template.html       Starting point for a new project page
+projectNN.html      One project's page (project01 to project11 are EN1
+                    weekly projects; project12 is Wavely, the final project)
+images/             All images, in one folder per project (images/wavely/...)
+images/wavely/3d/   The drum cover's 3D model data, from the Wavely repo
 ```
 
 Each activity/project gets **one card** on the home page (image, title,
 one-line description) that links to **one detail page** with the fuller
 write-up: a hero image, a description, and optionally a photo gallery,
 an embedded video, or a code sample.
+
+Big multi-week projects can use the **case-study blocks** that
+`project12.html` (Wavely) uses: a dark hero with key facts, a sticky
+"On this page" list, numbered steps, a comparison, a system diagram, a
+timeline that fills as you scroll, and an interactive 3D model. They live
+in `project.css` under "CASE STUDY BLOCKS". Weekly projects don't need them.
+
+The home page is set up so a second group of cards (for example
+**Personal projects**) can be added later: copy the `section-heading` +
+`<section class="portfolio">` pair in `index.html` and change the text.
 
 ## Adding a new activity or project
 

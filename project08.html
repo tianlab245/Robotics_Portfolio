@@ -1,48 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 8: IMU Sensor</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project 08: Robotic Arm | Piyawat Kongboonma</title>
+    <meta name="description" content="A robotic arm platform that moves a ball from one side to the other.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
 </head>
 <body>
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Project Information -->
     <div class="proj-container">
-
-        <h1 class='proj-header'>Project Portfolio</h1>
+        <a class="proj-back" href="./index.html#work">&larr; All projects</a>
+        <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project 08</p>
+        <h1 class="proj-header">Robotic Arm</h1>
+        <p class="proj-summary">A robotic arm platform that moves a ball from one side to the other.</p>
 
         <div class="proj-img-container">
-            <img src="./images/imu_sensor/hero.jpeg" alt="Top-down view of a LEGO Spike Prime hub connected by cables to a motor and sensor, with a set of black gears attached.">
-        </div>
-
-        <h2 class='proj-header'>Project 8: IMU Sensor</h2>
-
-        <div class="proj-desc">
-            <p>This lesson was about learning how to use the Spike Prime sensors, as a first step toward a future project I'm working on: an astronaut tool.</p>
-            <p>When the hub turns right, the motor turns clockwise. When the hub turns left, the motor turns counterclockwise. The motor spins when the force sensor is pressed.</p>
+            <img src="./images/robotic_arm/hero.jpeg" alt="Top-down view of the LEGO Spike Prime robotic arm platform: a long yellow base with the hub and two motors with black arms along one side, and a blue ball at one end.">
         </div>
 
         <div class="proj-desc">
-            <p>Here is my CodeRobots.ai session for this lesson.</p>
+            <p>In this project, we built a robotic arm that can bring a ball from one side of the platform to the other.</p>
+            <p>The platform connects to another platform, so together they become a conveyor belt that can transfer balls from anywhere to anywhere.</p>
         </div>
 
-        <div class="proj-img-container">
-            <img src="./images/imu_sensor/code-screenshot.png" alt="Screenshot of the CodeRobots.ai editor with code using the hub's roll sensor and a force sensor to control a motor, the live sensor readings, and the AI chat about displaying R or L with a different beep for each direction.">
+        <div class="proj-gallery">
+            <img src="./images/robotic_arm/ball-end.jpeg" alt="Close-up of the blue ball resting at one end of the platform, next to a black arm.">
+            <img src="./images/robotic_arm/side-view.jpeg" alt="Side view of the platform showing the pink and blue frames along the track and the black arms above it.">
+            <img src="./images/robotic_arm/arm-end.jpeg" alt="Close-up of the other end of the platform, with a black arm on a motor and a lit sensor inside a black frame.">
         </div>
 
         <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/roHgZoz584o" title="IMU sensor and force sensor demonstration video" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/WLcUxvyF1Lc" title="Robotic arm moving a ball across the platform demonstration video" allowfullscreen></iframe>
         </div>
+        <nav class="proj-pager" aria-label="More projects">
+            <a class="prev" href="./project07.html"><span>&larr; Previous</span><strong>Astronaut Tool</strong></a>
+            <a class="next" href="./project09.html"><span>Next &rarr;</span><strong>Haunted House</strong></a>
+        </nav>
 
     </div>
     <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>

@@ -1,107 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 9: Astronaut Tool</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project 09: Haunted House | Piyawat Kongboonma</title>
+    <meta name="description" content="A cardboard haunted house with a guillotine triggered by a motion sensor.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
 </head>
 <body>
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Project Information -->
     <div class="proj-container">
-
-        <h1 class='proj-header'>Project Portfolio</h1>
+        <a class="proj-back" href="./index.html#work">&larr; All projects</a>
+        <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project 09</p>
+        <h1 class="proj-header">Haunted House</h1>
+        <p class="proj-summary">A cardboard haunted house with a guillotine triggered by a motion sensor.</p>
 
         <div class="proj-img-container">
-            <img src="./images/astronaut_tools/hero.jpeg" alt="LEGO Spike Prime astronaut tool with a blue rectangular handle frame, the hub on top, and a motor driving a gear train that turns two axles at the front.">
+            <img src="./images/haunted_house/hero.jpeg" alt="Finished cardboard haunted house decorated with spiderwebs, plastic spiders, and a foam RIP tombstone, with two skulls and a pumpkin bowl of candy inside the archway above a cardboard sign that reads &quot;FREE KANDY&quot;.">
         </div>
 
-        <h2 class='proj-header'>Project 9: Astronaut Tool</h2>
-
         <div class="proj-desc">
-            <p><strong>Objective:</strong> Create an ergonomic tool that can unscrew and screw two bolts, as shown in the video below.</p>
-            <p>I incorporated the force sensor and the button on the hub to determine whether to screw up or down. The design also uses a gear train to increase the speed of the screwing, and it is meant to be compatible with both the left and right hand.</p>
-            <p>One of the most difficult parts was finding a way to make the design ergonomic and compatible with a large glove. All in all, it was a very fun project because we got to discover how to use all the sensors.</p>
+            <p>In this project, we built a haunted house with LEGO Spike Prime. Its main feature is a guillotine that slashes down when the motion sensor detects something. We also added a sound that plays when the Spike Prime is activated.</p>
+            <p>We did a lot of cardboard design to build the structure around the sensor and the Spike Prime. Through this project, we developed crucial skills in combining Spike Prime with external tools.</p>
         </div>
 
         <div class="proj-gallery">
-            <img src="./images/astronaut_tools/held-in-hand.jpeg" alt="Hand holding the tool through its blue frame handle, with the gear train and axles pointing up.">
-            <img src="./images/astronaut_tools/force-sensor-grip.jpeg" alt="Close-up of fingers wrapped around the handle, with the thumb next to the force sensor mounted inside the frame.">
-            <img src="./images/astronaut_tools/grip-side-view.jpeg" alt="Side view of a hand gripping the tool, with the hub above the handle and the axles pointing down.">
-            <img src="./images/astronaut_tools/gear-train.jpeg" alt="Close-up of the gear train connecting the motor to the gear that turns the two axles.">
-            <img src="./images/astronaut_tools/top-view.jpeg" alt="Top-down view of the whole tool showing the frame, hub, force sensor, motor, and gear train.">
+            <img src="./images/haunted_house/cardboard-prototype.jpeg" alt="Early version of the cardboard castle front with two towers and an archway, with an orange jack-o'-lantern bucket inside.">
+            <img src="./images/haunted_house/cardboard-build.jpeg" alt="The cardboard castle front being built on a workshop table, with a hot glue gun in the foreground.">
+            <img src="./images/haunted_house/castle-on-base.jpeg" alt="The cardboard castle mounted on a cardboard box base, with the pumpkin bowl inside the archway and the cleaver-shaped guillotine blade behind it.">
+            <img src="./images/haunted_house/decorated-front.jpeg" alt="Front of the decorated haunted house with spiderwebs, a tombstone, a crescent moon, two skulls, and a &quot;FREE CANDY&quot; sign.">
+            <img src="./images/haunted_house/decorated-angle.jpeg" alt="Angled view of the decorated haunted house set up on a black table in the classroom.">
+            <img src="./images/haunted_house/mechanism-back.jpeg" alt="View from behind the haunted house showing the cleaver-shaped guillotine blade, LEGO frames, and the yellow Spike Prime hub next to the pumpkin bowl.">
         </div>
-
-        <div class="proj-code">
-            <h3>Code:</h3>
-            <pre><code>
-# Setup: force sensor on port B, motor on port D.
-# Left hub button selects clockwise; right selects anticlockwise.
-
-from hub import port, button, light_matrix, sound
-import runloop
-import motor
-import force_sensor
-
-MOTOR_SPEED = 800  # Faster speed in degrees per second.
-
-async def main():
-    # Start stopped, with no direction selected.
-    direction = 0
-    shown_direction = 0
-    await light_matrix.write("X")
-
-    while True:
-        # Select a direction with a hub button.
-        if button.pressed(button.LEFT):
-            direction = 1
-        elif button.pressed(button.RIGHT):
-            direction = -1
-
-        # Run only while the force sensor is pressed.
-        if force_sensor.pressed(port.B) and direction != 0:
-            if direction == 1:
-                motor.run(port.D, MOTOR_SPEED)
-
-                # Clockwise shows the down arrow.
-                if shown_direction != 1:
-                    light_matrix.show_image(light_matrix.IMAGE_ARROW_S)
-                    shown_direction = 1
-                    await sound.beep(880, 120, 100)
-            else:
-                motor.run(port.D, -MOTOR_SPEED)
-
-                # Anticlockwise shows the up arrow.
-                if shown_direction != -1:
-                    light_matrix.show_image(light_matrix.IMAGE_ARROW_N)
-                    shown_direction = -1
-                    await sound.beep(440, 120, 100)
-        else:
-            # Stop the motor and show X when it is not turning.
-            motor.stop(port.D)
-            if shown_direction != 0:
-                await light_matrix.write("X")
-                shown_direction = 0
-
-        # Pause briefly before checking the controls again.
-        await runloop.sleep_ms(20)
-
-runloop.run(main())
-
-</code></pre></div>
 
         <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/f2i2KaD03hE" title="Astronaut tool screwing and unscrewing bolts demonstration video" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/1v-YhkqzQ_I" title="Haunted house guillotine demonstration video" allowfullscreen></iframe>
         </div>
+        <nav class="proj-pager" aria-label="More projects">
+            <a class="prev" href="./project08.html"><span>&larr; Previous</span><strong>Robotic Arm</strong></a>
+            <a class="next" href="./project10.html"><span>Next &rarr;</span><strong>Fruit Scanner</strong></a>
+        </nav>
 
     </div>
     <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>

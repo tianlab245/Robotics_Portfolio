@@ -1,182 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Piyawat Kongboonma - Portfolio</title>
-
-    <!-- Recommended meta tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta name="description" content="Piyawat Kongboonma's engineering portfolio: activities and projects from an intro-to-engineering course.">
+    <title>Piyawat Kongboonma | Engineering Portfolio</title>
+    <meta name="description" content="Piyawat Kongboonma's engineering portfolio: robotics projects from EN1 Simple Robotics and Wavely, a movement-to-music installation for kids.">
 
     <!-- Stylesheet (CSS) -->
     <link rel="stylesheet" href="./index.css">
+
+    <!-- Scroll effects (fade-ins, counters, header) -->
+    <script src="./site.js" defer></script>
+
+    <!-- 3D model viewer: loads three.js from a CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="./model3d.js"></script>
 </head>
 <body>
 
     <!-- Header and Navigation Section -->
     <header class="header">
-        <a class="name">Piyawat Kongboonma</a>
+        <a href="#top" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="#">Home</a>
-            <a href="#portfolio">Portfolio</a>
+            <a href="#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Introduction Section -->
-    <section class="home" style="background:url(./images/header.jpg) no-repeat; background-size: cover; background-position: center;">
-        <div class="home-content">
-            <p class="home-eyebrow">Engineering Portfolio</p>
-            <h1>Hi, I'm Piyawat Kongboonma</h1>
-            <p>About Me: I'm a first-year engineering student documenting my coursework in this portfolio, from in-class design activities to semester-long robotics projects.</p>
-
-            <!-- Replace these hrefs with your own LinkedIn/GitHub URLs -->
-            <div class="socials">
-                <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener" class="social-link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/your-username" target="_blank" rel="noopener" class="social-link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>GitHub</span>
-                </a>
+    <section class="home" id="top">
+        <div class="home-grid">
+            <div class="home-content">
+                <p class="home-eyebrow reveal"><span class="dot"></span>Engineering portfolio &middot; EN1 Simple Robotics</p>
+                <h1 class="reveal" style="--reveal-delay: 0.08s">I design and build machines that <em>move</em>, <em>sense</em>, and <em>play</em>.</h1>
+                <p class="home-lede reveal" style="--reveal-delay: 0.16s">I'm Piyawat Kongboonma, a first-year engineering student. This portfolio documents my robotics coursework, from LEGO SPIKE Prime mechanisms and sensors to Wavely, a team-built installation that turns kids' movement into music.</p>
+                <div class="home-actions reveal" style="--reveal-delay: 0.24s">
+                    <a href="./project12.html" class="button button-primary">Explore Wavely <span aria-hidden="true">&rarr;</span></a>
+                    <a href="#work" class="button button-ghost">All projects</a>
+                </div>
             </div>
+
+            <!-- Interactive 3D model of the Wavely drum cover. The image -->
+            <!-- inside is shown if the 3D view can't load.               -->
+            <figure class="home-model reveal" style="--reveal-delay: 0.2s">
+                <div class="model-stage" data-model3d="./images/wavely/3d/drum-cover.json" data-explode="hover">
+                    <img src="./images/wavely/cover-render.jpg" alt="3D render of the Wavely drum cover: a long white cover with four round buttons showing a bass drum, snare drum, triangle and gong." class="model-fallback">
+                </div>
+                <figcaption>
+                    <span class="tag">3D model</span>
+                    The 3D-printed Wavely drum cover. On a computer, drag to turn it and hover to pull it apart.
+                </figcaption>
+            </figure>
         </div>
 
-        <!-- Cartoon Tufts elephant mascot and person illustration -->
-        <div class="home-scene">
-            <img src="./images/person.png" alt="Cartoon illustration of a person with glasses and dark hair, wearing a fall-colored striped sweater" class="person-figure">
-            <img src="./images/elephant.png" alt="Cute cartoon baby elephant wearing a blue scarf, representing the Tufts University mascot. Click to make it spin." class="elephant-figure" id="elephant" tabindex="0" role="button">
+        <!-- Quick numbers. data-count makes them count up on screen. -->
+        <dl class="stats" data-stagger>
+            <div class="stat reveal">
+                <dt>Projects documented</dt>
+                <dd data-count="12">12</dd>
+            </div>
+            <div class="stat reveal">
+                <dt>Weeks building Wavely</dt>
+                <dd data-count="3">3</dd>
+            </div>
+            <div class="stat reveal">
+                <dt>Commits on Wavely</dt>
+                <dd data-count="80" data-suffix="+">80+</dd>
+            </div>
+            <div class="stat reveal">
+                <dt>3D-printed drum buttons</dt>
+                <dd data-count="4">4</dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- Scrolling strip of tools used across the projects -->
+    <div class="ticker" aria-label="Tools and topics">
+        <div class="ticker-track">
+            <span>LEGO SPIKE Prime</span><span>MicroPython</span><span>IMU &amp; force sensors</span><span>Gear trains &amp; linkages</span><span>3D printing</span><span>PrusaSlicer</span><span>k-nearest neighbors</span><span>Q-learning</span><span>Webcam tracking</span><span>Web Audio</span><span>Claude Code</span>
+            <span aria-hidden="true">LEGO SPIKE Prime</span><span aria-hidden="true">MicroPython</span><span aria-hidden="true">IMU &amp; force sensors</span><span aria-hidden="true">Gear trains &amp; linkages</span><span aria-hidden="true">3D printing</span><span aria-hidden="true">PrusaSlicer</span><span aria-hidden="true">k-nearest neighbors</span><span aria-hidden="true">Q-learning</span><span aria-hidden="true">Webcam tracking</span><span aria-hidden="true">Web Audio</span><span aria-hidden="true">Claude Code</span>
+        </div>
+    </div>
+
+    <!-- Featured project: Wavely -->
+    <section class="feature" id="wavely">
+        <div class="feature-inner">
+            <div class="feature-media reveal">
+                <div class="feature-frame">
+                    <img src="./images/wavely/hero.jpg" alt="The finished Wavely drum cover on a workbench: a red half and a blue half, with four white raised buttons showing a bass drum, a snare drum, a triangle and a gong." data-parallax="0.06">
+                </div>
+                <span class="feature-badge">Final project</span>
+            </div>
+            <div class="feature-text">
+                <p class="section-eyebrow on-dark reveal">EN1 final project &middot; Nov&ndash;Dec 2026 &middot; Team project</p>
+                <h2 class="feature-title reveal">Wavely</h2>
+                <p class="feature-tagline reveal">Move to make music. Play together to bring a world to life.</p>
+                <p class="feature-desc reveal">A musical installation for kids ages 7&ndash;9. One child conducts a melody by waving a wand in front of a webcam while another plays four big 3D-printed drum buttons. Every sound makes the animated stage react, and a LEGO SPIKE Prime robot strikes a real gong.</p>
+                <ul class="feature-points" data-stagger>
+                    <li class="reveal"><strong>Webcam wand</strong> Height picks chords in a C major pentatonic scale, so nothing sounds wrong.</li>
+                    <li class="reveal"><strong>3D-printed drum cover</strong> Hides a keyboard under four hinged, 3D-printed instrument buttons.</li>
+                    <li class="reveal"><strong>Tested with kids</strong> Their feedback led to louder drums, a Drum Tiles game and themed worlds.</li>
+                </ul>
+                <a href="./project12.html" class="button button-light reveal">Read the full case study <span aria-hidden="true">&rarr;</span></a>
+            </div>
         </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <a name="portfolio"></a>
-    <header class="section-heading">
-        <p class="section-eyebrow">Activities &amp; Projects</p>
-        <h2 class="section-title">Portfolio</h2>
+    <!-- Portfolio Section: EN1 course projects -->
+    <!-- To add a future "Personal Projects" section, copy this whole  -->
+    <!-- header + <section class="portfolio"> pair and change the text. -->
+    <header class="section-heading" id="work">
+        <div>
+            <p class="section-eyebrow reveal">EN1 &middot; Simple Robotics</p>
+            <h2 class="section-title reveal">Course projects</h2>
+        </div>
+        <p class="section-intro reveal">Weekly design challenges from my introductory engineering course, mostly built with LEGO SPIKE Prime. Each page covers the goal, how I approached it, and the code or photos behind it.</p>
     </header>
 
     <section class="portfolio">
 
         <!-- PROJECT -->
         <article class="project-card">
-            <a href="./project03.html" class="project-link">
-                <h2 class="project-title">Project 3: Biomimicry</h2>
+            <a href="./project01.html" class="project-link">
+                <span class="project-num">01</span>
+                <h2 class="project-title">Biomimicry</h2>
                 <p class="project-desc">Mimicking a bird's wing with LEGO Spike Prime</p>
-                <img src="./images/biomimicry/hero.jpeg" class="project-img">
+                <img src="./images/biomimicry/hero.jpeg" class="project-img" alt="" loading="lazy">
+            </a>
+        </article>
+
+        <!-- PROJECT -->
+        <article class="project-card">
+            <a href="./project02.html" class="project-link">
+                <span class="project-num">02</span>
+                <h2 class="project-title">Top Spinner</h2>
+                <p class="project-desc">Building a motorized spinning top with a 1:1 gear train</p>
+                <img src="./images/top_spinner/hero.jpeg" class="project-img" alt="" loading="lazy">
+            </a>
+        </article>
+
+        <!-- PROJECT -->
+        <article class="project-card">
+            <a href="./project03.html" class="project-link">
+                <span class="project-num">03</span>
+                <h2 class="project-title">Spirograph</h2>
+                <p class="project-desc">A LEGO spirograph machine with motors coded using GenAI</p>
+                <img src="./images/spirograph/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project04.html" class="project-link">
-                <h2 class="project-title">Project 4: Top Spinner</h2>
-                <p class="project-desc">Building a motorized spinning top with a 1:1 gear train</p>
-                <img src="./images/top_spinner/hero.jpeg" class="project-img">
+                <span class="project-num">04</span>
+                <h2 class="project-title">Simple Car with Motion Sensor</h2>
+                <p class="project-desc">A LEGO car that makes a sound and turns when it detects an object</p>
+                <img src="./images/simple_car/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project05.html" class="project-link">
-                <h2 class="project-title">Project 5: Spirograph</h2>
-                <p class="project-desc">A LEGO spirograph machine with motors coded using GenAI</p>
-                <img src="./images/spirograph/hero.jpeg" class="project-img">
+                <span class="project-num">05</span>
+                <h2 class="project-title">Square Drawing Robot</h2>
+                <p class="project-desc">A robot that draws a square and returns to its starting position</p>
+                <img src="./images/squaredrawing/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project06.html" class="project-link">
-                <h2 class="project-title">Project 6: Simple Car with Motion Sensor</h2>
-                <p class="project-desc">A LEGO car that makes a sound and turns when it detects an object</p>
-                <img src="./images/simple_car/hero.jpeg" class="project-img">
+                <span class="project-num">06</span>
+                <h2 class="project-title">IMU Sensor</h2>
+                <p class="project-desc">Controlling a motor by turning the hub and pressing a force sensor</p>
+                <img src="./images/imu_sensor/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project07.html" class="project-link">
-                <h2 class="project-title">Project 7: Square Drawing Robot</h2>
-                <p class="project-desc">A robot that draws a square and returns to its starting position</p>
-                <img src="./images/squaredrawing/hero.jpeg" class="project-img">
+                <span class="project-num">07</span>
+                <h2 class="project-title">Astronaut Tool</h2>
+                <p class="project-desc">An ergonomic, glove-friendly tool that screws and unscrews bolts</p>
+                <img src="./images/astronaut_tools/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project08.html" class="project-link">
-                <h2 class="project-title">Project 8: IMU Sensor</h2>
-                <p class="project-desc">Controlling a motor by turning the hub and pressing a force sensor</p>
-                <img src="./images/imu_sensor/hero.jpeg" class="project-img">
+                <span class="project-num">08</span>
+                <h2 class="project-title">Robotic Arm</h2>
+                <p class="project-desc">A robotic arm platform that moves a ball from one side to the other</p>
+                <img src="./images/robotic_arm/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project09.html" class="project-link">
-                <h2 class="project-title">Project 9: Astronaut Tool</h2>
-                <p class="project-desc">An ergonomic, glove-friendly tool that screws and unscrews bolts</p>
-                <img src="./images/astronaut_tools/hero.jpeg" class="project-img">
+                <span class="project-num">09</span>
+                <h2 class="project-title">Haunted House</h2>
+                <p class="project-desc">A cardboard haunted house with a guillotine triggered by a motion sensor</p>
+                <img src="./images/haunted_house/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project10.html" class="project-link">
-                <h2 class="project-title">Project 10: Robotic Arm</h2>
-                <p class="project-desc">A robotic arm platform that moves a ball from one side to the other</p>
-                <img src="./images/robotic_arm/hero.jpeg" class="project-img">
+                <span class="project-num">10</span>
+                <h2 class="project-title">Fruit Scanner</h2>
+                <p class="project-desc">A machine learning fruit scanner on the Spike Prime hub using k-nearest neighbors</p>
+                <img src="./images/fruit_scanner/hero.jpeg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
         <!-- PROJECT -->
         <article class="project-card">
             <a href="./project11.html" class="project-link">
-                <h2 class="project-title">Project 11: Haunted House</h2>
-                <p class="project-desc">A cardboard haunted house with a guillotine triggered by a motion sensor</p>
-                <img src="./images/haunted_house/hero.jpeg" class="project-img">
-            </a>
-        </article>
-
-        <!-- PROJECT -->
-        <article class="project-card">
-            <a href="./project12.html" class="project-link">
-                <h2 class="project-title">Project 12: Fruit Scanner</h2>
-                <p class="project-desc">A machine learning fruit scanner on the Spike Prime hub using k-nearest neighbors</p>
-                <img src="./images/fruit_scanner/hero.jpeg" class="project-img">
-            </a>
-        </article>
-
-        <!-- PROJECT -->
-        <article class="project-card">
-            <a href="./project13.html" class="project-link">
-                <h2 class="project-title">Project 13: Reinforcement Learning</h2>
+                <span class="project-num">11</span>
+                <h2 class="project-title">Reinforcement Learning</h2>
                 <p class="project-desc">A color finder machine that learns which way to turn using a Q-table</p>
-                <img src="./images/reinforcement_learning/hero.jpeg" class="project-img">
+                <img src="./images/reinforcement_learning/hero.jpeg" class="project-img" alt="" loading="lazy">
+            </a>
+        </article>
+
+        <!-- FINAL PROJECT (links to the Wavely case study) -->
+        <article class="project-card project-card-final">
+            <a href="./project12.html" class="project-link">
+                <span class="project-num">12 &middot; Final</span>
+                <h2 class="project-title">Wavely</h2>
+                <p class="project-desc">A movement-to-music installation for kids, with a 3D-printed drum cover</p>
+                <img src="./images/wavely/hero.jpg" class="project-img" alt="" loading="lazy">
             </a>
         </article>
 
     </section>
 
-    <!-- Click the elephant mascot to make it spin -->
-    <script>
-        var elephant = document.getElementById("elephant");
+    <!-- About and contact -->
+    <section class="contact" id="contact">
+        <div class="contact-inner">
+            <div class="reveal">
+                <p class="section-eyebrow on-dark">About &amp; contact</p>
+                <h2 class="contact-title">Let's build something.</h2>
+            </div>
+            <div class="contact-body reveal">
+                <p>I'm a first-year engineering student who likes turning ideas into things people can touch and play with. I'm open to conversations about internships, research and project collaborations.</p>
+                <p class="contact-more"><a href="./about.html">More about me, how I work and my skills &rarr;</a></p>
 
-        function spinElephant() {
-            elephant.classList.add("spinning");
-        }
+                <!-- Social links: inline SVG icons + visible labels -->
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/piyawat-kongboonma-4710ab31a/" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/tianlab245" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        elephant.addEventListener("click", spinElephant);
-        elephant.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                spinElephant();
-            }
-        });
-        elephant.addEventListener("animationend", function () {
-            elephant.classList.remove("spinning");
-        });
-    </script>
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="#top">Back to top &uarr;</a>
+        </div>
+    </footer>
+
 </body>
 </html>

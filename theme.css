@@ -7,36 +7,341 @@
 /* don't hardcode new colors directly in index.css/project.css.  */
 /* ============================================================ */
 
-/* Web fonts. Swap the two families here to change the whole site. */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@200;300;400;500&display=swap');
+/* Web fonts. Swap the families here to change the whole site.   */
+/* Space Grotesk = headings, Inter = body text, JetBrains Mono = */
+/* small technical labels (numbers, dates, tags).                */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 /* Sizes include padding and borders, so widths stay predictable. */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 :root {
-    /* Brand colors — warm, muted "autumn stone" palette */
-    --color-primary: #33302b;       /* deep warm charcoal: nav bar, dark surfaces */
-    --color-primary-dark: #22201c;  /* near-black: hover/active states */
-    --color-accent: #b5845c;        /* muted clay: highlights, links, hover */
-    --color-accent-dark: #97693f;   /* deeper clay: hover states */
+    /* Brand colors — clean "engineering notebook" palette */
+    --color-primary: #101318;       /* ink: dark sections, code blocks */
+    --color-primary-dark: #07090c;  /* deeper ink: hover/active on dark */
+    --color-accent: #2f5bff;        /* cobalt blue: links, highlights */
+    --color-accent-dark: #1d43d6;   /* deeper cobalt: hover states */
+    --color-accent-soft: rgba(47, 91, 255, 0.1); /* tinted backgrounds */
+    --color-warm: #e5483b;          /* Wavely red: featured project */
 
     /* Text */
-    --color-text: #2b2723;          /* main body text: warm near-black */
-    --color-text-muted: #7a6f63;    /* warm taupe: secondary text, captions */
-    --color-text-on-dark: #f6f1e9;  /* warm off-white for text on dark surfaces */
+    --color-text: #101318;          /* main body text */
+    --color-text-muted: #5b6270;    /* secondary text, captions */
+    --color-text-on-dark: #f2f3f5;  /* text on dark surfaces */
+    --color-text-on-dark-muted: #9aa1ad; /* secondary text on dark */
 
     /* Backgrounds */
-    --color-bg-page: #f6f1e9;       /* warm bone: page background */
-    --color-bg-card: #fffcf7;       /* soft ivory: card/container background */
-    --color-border: rgba(43, 39, 35, 0.12); /* hairline borders on cards */
+    --color-bg-page: #f6f6f3;       /* soft paper: page background */
+    --color-bg-card: #ffffff;       /* cards and containers */
+    --color-bg-dark-card: #1a1e26;  /* cards on dark sections */
+    --color-border: rgba(16, 19, 24, 0.1);      /* hairline borders */
+    --color-border-dark: rgba(242, 243, 245, 0.12); /* borders on dark */
+    --shadow-soft: 0 1px 2px rgba(16, 19, 24, 0.04), 0 12px 32px rgba(16, 19, 24, 0.06);
+    --shadow-lift: 0 2px 4px rgba(16, 19, 24, 0.05), 0 24px 56px rgba(16, 19, 24, 0.12);
 
     /* Typography */
-    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-    --font-body: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
-    /* Shape */
-    --radius: 6px;
-    --container-max: 820px;
+    /* Shape and layout */
+    --radius: 14px;
+    --radius-small: 8px;
+    --container-max: 820px;   /* reading width on project pages */
+    --page-max: 1200px;       /* widest content on the home page */
+    --gutter: clamp(16px, 5vw, 48px);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Thin progress bar at the very top of every page (added by site.js) */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--color-accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 1100;
+    pointer-events: none;
+}
+
+/* Scroll-reveal: elements fade up the first time they scroll into  */
+/* view. Only active when JavaScript runs (html gets class "js").    */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    transition-delay: var(--reveal-delay, 0s);
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Visitors who ask their device for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Click-to-enlarge photo viewer (added by site.js) */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(7, 9, 12, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--radius-small);
+    transform: scale(0.96);
+    transition: transform 0.4s var(--ease);
+}
+
+.lightbox.is-open img {
+    transform: none;
+}
+
+.lightbox-caption {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 18px;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--color-text-on-dark-muted);
+}
+
+/* ============================================================ */
+/* Shared page pieces used on every page: header and footer.    */
+/* ============================================================ */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 20px var(--gutter);
+    color: var(--color-text);
+    border-bottom: 1px solid transparent;
+    transition: padding 0.35s var(--ease), background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.header.is-scrolled {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background: rgba(246, 246, 243, 0.82);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom-color: var(--color-border);
+}
+
+.header .name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+/* The small "PK" monogram square next to the name */
+.header .name .mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: var(--color-text-on-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.header .navbar {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.header .navbar a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.header .navbar a:hover,
+.header .navbar a:focus-visible {
+    color: var(--color-text);
+    background: rgba(16, 19, 24, 0.06);
+}
+
+.header .navbar a.active {
+    color: var(--color-text);
+    background: rgba(16, 19, 24, 0.06);
+}
+
+.site-footer {
+    background: var(--color-primary);
+    color: var(--color-text-on-dark-muted);
+    padding: 2.5rem var(--gutter);
+    font-size: 0.85rem;
+}
+
+.site-footer-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-footer a {
+    color: var(--color-text-on-dark);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Small pill label, e.g. "3D printing" */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted);
+    background: var(--color-bg-card);
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 14px 16px;
+    }
+
+    .header.is-scrolled {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .header .name .full {
+        display: none;
+    }
+
+    .header .navbar a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================================ */
+/* 3D model viewer (model3d.js). Shared by index and project12. */
+/* ============================================================ */
+
+.model-stage {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 50% 40%, #ffffff 0%, #eceef2 70%);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.model-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    opacity: 0;
+    animation: model-in 1s var(--ease) 0.1s forwards;
+}
+
+.model-stage canvas:active {
+    cursor: grabbing;
+}
+
+@keyframes model-in {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fallback image fills the card until the 3D canvas is ready. */
+.model-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8%;
+    transition: opacity 0.6s ease;
+}
+
+.model-stage.is-3d .model-fallback {
+    opacity: 0;
+}
+

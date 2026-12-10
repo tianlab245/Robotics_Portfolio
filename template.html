@@ -1,35 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>TITLE GOES HERE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project NN: TITLE GOES HERE | Piyawat Kongboonma</title>
+    <meta name="description" content="ONE-SENTENCE SUMMARY GOES HERE.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
 </head>
 <body>
 
     <!-- This file is a STARTING POINT, not a real page. -->
     <!-- To add a new activity or project: copy this file, rename it -->
-    <!-- (e.g. project04.html), fill in the content below, then add a -->
+    <!-- (e.g. project13.html), fill in the content below, then add a -->
     <!-- matching <article class="project-card"> link to index.html. -->
     <!-- See AGENTS.md for the full step-by-step recipe. -->
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
     <!-- Project Information -->
     <div class="proj-container">
+        <a class="proj-back" href="./index.html#work">&larr; All projects</a>
+        <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project NN</p>
+        <h1 class="proj-header">TITLE GOES HERE</h1>
+        <p class="proj-summary">One-sentence summary of the project, same as its home-page card.</p>
 
-        <h1 class='proj-header'>Project Portfolio</h1>
-
+        <!-- Hero image: replace with this page's own photo -->
         <div class="proj-img-container">
-            <img src="./images/header.jpg">
-            <!-- Replace with this page's own hero image, e.g. ./images/project04.png -->
+            <img src="./images/header.jpg" alt="Describe what the photo shows">
         </div>
-
-        <h2 class='proj-header'>Project N: TITLE GOES HERE</h2>
 
         <div class="proj-desc">
             <p>Describe the activity or project here: the goal, your approach, and what you learned. Write this yourself — an AI assistant should never invent your results.</p>
@@ -39,9 +46,9 @@
         <!-- work-in-progress or detail photos beyond the hero image     -->
         <!-- above. Delete this whole <div> if you don't need it.        -->
         <div class="proj-gallery">
-            <img src="./images/activity01.png">
-            <img src="./images/activity02.png">
-            <img src="./images/activity03.png">
+            <img src="./images/activity01.png" alt="Describe this photo">
+            <img src="./images/activity02.png" alt="Describe this photo">
+            <img src="./images/activity03.png" alt="Describe this photo">
         </div>
 
         <!-- OPTIONAL BLOCK: embedded video (e.g. a YouTube demo of your -->
@@ -56,14 +63,24 @@
         <!-- sketch). Delete this whole <div> for design/build projects. -->
         <div class="proj-code">
             <h3>Code:</h3>
-            <pre><code>
-for i in range(4):
-    print(i)
+            <pre><code>for i in range(4):
+    print(i)</code></pre>
+        </div>
 
-</code></pre></div>
+        <!-- Previous / next project links. Update both neighbors' pagers too. -->
+        <nav class="proj-pager" aria-label="More projects">
+            <a class="prev" href="./projectNN.html"><span>&larr; Previous</span><strong>PREVIOUS TITLE</strong></a>
+            <a class="next" href="./projectNN.html"><span>Next &rarr;</span><strong>NEXT TITLE</strong></a>
+        </nav>
 
     </div>
     <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>

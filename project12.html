@@ -1,94 +1,516 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Project 12: Fruit Scanner</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Project 12: Wavely | Piyawat Kongboonma</title>
+    <meta name="description" content="Wavely: a movement-to-music installation for kids ages 7 to 9, with webcam wand tracking, a 3D-printed drum cover and a LEGO SPIKE Prime gong robot.">
     <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
+
+    <!-- 3D model viewer: loads three.js from a CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="./model3d.js"></script>
 </head>
-<body>
+<body class="case-page">
 
     <!-- Header and Navigation Section -->
     <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
         <nav class="navbar">
-            <a href="./index.html" class="active">Home</a>
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html" class="active">Wavely</a>
+            <a href="./about.html">About</a>
         </nav>
     </header>
 
-    <!-- Project Information -->
-    <div class="proj-container">
+    <!-- ============================================================ -->
+    <!-- CASE STUDY HERO                                               -->
+    <!-- ============================================================ -->
+    <section class="case-hero">
+        <div class="case-hero-inner">
+            <a class="proj-back on-dark" href="./index.html#work">&larr; All projects</a>
+            <p class="proj-eyebrow">EN1 Simple Robotics &middot; Project 12 &middot; Final project</p>
+            <h1 class="case-title">Wavely</h1>
+            <p class="case-tagline">Move to make music. Play together to bring a world to life.</p>
+            <p class="case-lede">A musical installation for kids ages 7&ndash;9. One child conducts a melody by waving a wand in front of a webcam. Another plays four big 3D-printed drum buttons. Every sound makes an animated stage react, and the gong button sends a LEGO SPIKE Prime robot to hit a real gong.</p>
 
-        <h1 class='proj-header'>Project Portfolio</h1>
+            <dl class="facts" data-stagger>
+                <div class="reveal"><dt>Goal</dt><dd>Spark creativity and fun for kids ages 7&ndash;9</dd></div>
+                <div class="reveal"><dt>Timeline</dt><dd>Nov 18 &ndash; Dec 9, 2026 (about 3 weeks)</dd></div>
+                <div class="reveal"><dt>Team</dt><dd>Piyawat Kongboonma, Max Coe, Inka Clarke</dd></div>
+                <div class="reveal"><dt>My focus</dt><dd>Music engine, drums and game modes, 3D-printed drum cover</dd></div>
+            </dl>
 
-        <div class="proj-img-container">
-            <img src="./images/fruit_scanner/hero.jpeg" alt="Top-down view of the LEGO Spike Prime hub with its buttons facing up, a pink rectangular frame attached on the left, and a Color Sensor and Force Sensor connected by cables on the right.">
+            <div class="case-hero-media">
+                <figure class="case-shot case-shot-main reveal">
+                    <img src="./images/wavely/hero.jpg" alt="The finished Wavely drum cover on a workbench: a red half and a blue half, with four white raised buttons showing a bass drum, a snare drum, a triangle and a gong." data-zoom data-parallax="0.04">
+                </figure>
+                <figure class="case-shot case-shot-side reveal" style="--reveal-delay: 0.12s">
+                    <img src="./images/wavely/app-studio.jpg" alt="The Wavely web app: an orchestra stage with cartoon musicians playing a gong, snare, bass drum and triangle, with buttons for webcam wand, phone wand and finger control." data-zoom>
+                    <figcaption>The Wavely app running in the browser</figcaption>
+                </figure>
+            </div>
+            <div class="case-links reveal">
+                <a href="https://mcoe2.github.io/Wavely/" target="_blank" rel="noopener" class="case-link">Try the live app <span aria-hidden="true">&nearr;</span></a>
+                <span class="case-link-note">Needs a desktop browser. Allow the webcam for wand mode.</span>
+            </div>
         </div>
+    </section>
 
-        <h2 class='proj-header'>Project 12: Fruit Scanner</h2>
+    <!-- ============================================================ -->
+    <!-- CASE STUDY BODY: sticky contents on the left, sections right  -->
+    <!-- ============================================================ -->
+    <div class="case-layout">
 
-        <div class="proj-desc">
-            <p><strong>Objective:</strong> Make a machine learning model with the LEGO Spike Prime hub that works as a fruit scanner for apples and bananas.</p>
-            <p><strong>Training phase:</strong> Pressing the left arrow saves the Color Sensor's reading as an apple, and pressing the right arrow saves it as a banana, with a distinct sound for each. The data points are mapped into a 3D space. Once at least 3 examples are saved, pressing the Force Sensor completes training and puts the hub into inference mode.</p>
-            <p><strong>Inference phase:</strong> When I go up to an object and press the right button, the hub displays either apple or banana and plays the matching sound.</p>
-            <p><strong>The algorithm:</strong> The model uses the k-nearest neighbor algorithm for the inference phase. From my understanding, the input is placed in a 3D space based on its RGB values. We collect a lot of data so that there are gradients of a color around some point in that space. A new RGB reading is then placed in the same space, and its nearest neighbors determine the output. We used k=3, so the three nearest data points vote on the output.</p>
-            <p>The main struggle this time was understanding how the algorithm would work, since this was my introduction to machine learning.</p>
+        <aside class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#process">Design process</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#music">The music</a></li>
+                <li><a href="#cover">3D-printed drum cover</a></li>
+                <li><a href="#gong">Robot gong</a></li>
+                <li><a href="#testing">Testing with kids</a></li>
+                <li><a href="#timeline">Build timeline</a></li>
+                <li><a href="#team">Team and tools</a></li>
+            </ol>
+        </aside>
+
+        <div class="case-body">
+
+            <!-- ==================== 01 OVERVIEW ==================== -->
+            <section class="case-section" id="overview">
+                <p class="case-num">01 &mdash; Overview</p>
+                <h2 class="proj-header">Two kids, one orchestra</h2>
+                <div class="proj-desc">
+                    <p>The brief for our final project was to make something that engages kids ages 7&ndash;9 through creativity and fun. We built Wavely (working title <em>Magic Orchestra</em>), a shared instrument with two roles that work together.</p>
+                </div>
+
+                <div class="role-cards" data-stagger>
+                    <article class="role-card reveal">
+                        <span class="role-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 20 15 9M14 4l1.2 2.6L18 7.8l-2.6 1.2L14 11.6l-1.2-2.6L10 7.8l2.8-1.2L14 4Zm5 8 .7 1.3 1.3.7-1.3.7L19 18l-.7-1.3-1.3-.7 1.3-.7L19 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>The conductor</h3>
+                        <p>Waves a wand with a brightly colored tip. A webcam follows the tip: raising it plays higher chords and notes, moving faster plays louder, and holding still brings silence.</p>
+                    </article>
+                    <article class="role-card reveal">
+                        <span class="role-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8M7 3l3 4M17 3l-3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>The drummer</h3>
+                        <p>Plays four big buttons: bass drum, snare drum, triangle and gong. Each button has a raised picture of its instrument, so kids know the sound before they hit it.</p>
+                    </article>
+                    <article class="role-card reveal">
+                        <span class="role-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>The stage</h3>
+                        <p>Cartoon musicians on a projected stage dance to the music. Each drum hit pops up a big picture of that instrument, and the scene slowly fills with color as the kids play.</p>
+                    </article>
+                </div>
+
+                <div class="proj-desc">
+                    <p>The first version had no scores, timers or wrong notes, so kids could explore at their own pace and cooperate instead of compete. The wand's notes are kept inside a pentatonic scale, so any movement sounds musical.</p>
+                </div>
+            </section>
+
+            <!-- ==================== 02 DESIGN PROCESS ==================== -->
+            <section class="case-section" id="process">
+                <p class="case-num">02 &mdash; Design process</p>
+                <h2 class="proj-header">From a gyro bat to a webcam wand</h2>
+                <div class="proj-desc">
+                    <p>Wavely went through several ideas before we settled on the final design.</p>
+                </div>
+
+                <ol class="steps" data-stagger>
+                    <li class="reveal">
+                        <h3>A motion game with a gyro bat</h3>
+                        <p>Our first idea was a bat or wand with a gyroscope inside, for a rhythm game like Beat Saber or Just Dance.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>From scoring to creating</h3>
+                        <p>We moved from a game you win toward making music. We explored using several wands, and drawing lines that turn into melodies.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>One wand plus four drums</h3>
+                        <p>We narrowed it to one tracked wand and four percussion pads. We also chose a live sound that fades when the wand stops, instead of recording and stacking loops.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Website built with AI coding tools</h3>
+                        <p>We built the app as a website, so it runs on any laptop with a webcam. We wrote it with AI coding assistants, then tested each change in the browser and with the real hardware.</p>
+                    </li>
+                </ol>
+
+                <h3 class="case-subhead">Camera or gyroscope?</h3>
+                <div class="proj-desc">
+                    <p>Choosing a sensor for the wand was the biggest early decision. We compared the two options:</p>
+                </div>
+                <div class="compare" data-stagger>
+                    <div class="compare-col reveal is-chosen">
+                        <p class="compare-label">Chosen</p>
+                        <h4>Webcam + colored tip</h4>
+                        <ul>
+                            <li>Measures where the tip is in the frame, so "raise the wand" maps naturally to "play higher"</li>
+                            <li>Uses a laptop webcam we already had</li>
+                            <li>Can be calibrated to each child's comfortable reach</li>
+                            <li>Needs good lighting and a tip color that stands out</li>
+                        </ul>
+                    </div>
+                    <div class="compare-col reveal">
+                        <p class="compare-label">Kept as a backup</p>
+                        <h4>Gyroscope / IMU</h4>
+                        <ul>
+                            <li>Measures rotation, not height, so the action becomes "tilt the wand" instead of "raise it"</li>
+                            <li>Works even if the child turns away from the camera</li>
+                            <li>Needs mounting, a wireless link and drift testing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="callout reveal">
+                    <p class="callout-label">Riskiest assumption</p>
+                    <p>If a young child couldn't control the melody on purpose with cheap tracking, the whole experience would fail. So the first build was a bare-bones test: track a colored tip, map its height to scale notes, and show a tracking dot. Our goals were at least 90% tracking during normal play, a response that feels instant (under 150 ms), and 4 of 5 testers able to make the pitch rise and fall after a short explanation. These were targets we set, not measured results.</p>
+                </div>
+            </section>
+
+            <!-- ==================== 03 HOW IT WORKS ==================== -->
+            <section class="case-section" id="how">
+                <p class="case-num">03 &mdash; How it works</p>
+                <h2 class="proj-header">System overview</h2>
+                <div class="proj-desc">
+                    <p>Everything runs in a web browser on one laptop. Inputs come in through the webcam and a USB keyboard hidden under the drum cover. The app turns them into music and animation, and sends gong hits to the robot.</p>
+                </div>
+
+                <!-- System diagram built from plain HTML boxes -->
+                <div class="diagram reveal" role="img" aria-label="System diagram. Inputs: a wand with a colored tip seen by the webcam, and the 3D-printed drum cover pressing keys on a USB keyboard. Both feed the browser app, which runs tracking, the music engine and the animated stage. Outputs: projector or screen, speakers, and a LEGO SPIKE Prime robot that strikes a real gong.">
+                    <div class="diagram-col">
+                        <p class="diagram-label">Inputs</p>
+                        <div class="node"><strong>Wand</strong><span>colored tip</span></div>
+                        <div class="node"><strong>Webcam</strong><span>sees the tip</span></div>
+                        <div class="node node-accent"><strong>Drum cover</strong><span>4 printed buttons</span></div>
+                        <div class="node"><strong>USB keyboard</strong><span>hidden underneath</span></div>
+                    </div>
+                    <div class="diagram-arrow" aria-hidden="true"></div>
+                    <div class="diagram-col diagram-core">
+                        <p class="diagram-label">Browser app</p>
+                        <div class="node node-dark"><strong>Tracking</strong><span>height, speed, confidence</span></div>
+                        <div class="node node-dark"><strong>Music engine</strong><span>chords, notes, drums</span></div>
+                        <div class="node node-dark"><strong>Stage</strong><span>animated musicians</span></div>
+                    </div>
+                    <div class="diagram-arrow" aria-hidden="true"></div>
+                    <div class="diagram-col">
+                        <p class="diagram-label">Outputs</p>
+                        <div class="node"><strong>Projector</strong><span>shared stage</span></div>
+                        <div class="node"><strong>Speakers</strong><span>music + drums</span></div>
+                        <div class="node node-accent"><strong>SPIKE Prime</strong><span>hits a real gong</span></div>
+                    </div>
+                </div>
+
+                <div class="subsystems" data-stagger>
+                    <article class="subsystem reveal">
+                        <h3>Wand tracking</h3>
+                        <p>Before playing, we click the wand tip in the live webcam preview to set its color. Each frame is shrunk to a small image and searched for that color. The app reports the tip's height, speed and how confident it is.</p>
+                        <p>To make tracking reliable, the tracker predicts where the tip is moving. It accepts blurry pixels near that prediction, keeps going through short dropouts (up to 140 ms), and ignores movements smaller than 1.5 pixels. A gate with separate on and off thresholds tells real movement from camera noise, so a still wand is completely silent.</p>
+                    </article>
+                    <article class="subsystem reveal">
+                        <h3>Drum input</h3>
+                        <p>The drum cover presses real keyboard keys, so the app only needs to listen for key presses. The keyboard is split into four equal areas, one per instrument.</p>
+                        <p>Kids mash buttons, so each instrument plays at most once every 110 ms, with a cap of 12 hits a second. A full-hand slap that presses two keys still plays only one hit.</p>
+                    </article>
+                    <article class="subsystem reveal">
+                        <h3>Stage</h3>
+                        <p>The stage is drawn on an HTML canvas. Hand-inked musicians stand on drums in the button colors. A hit pops up a large picture of that instrument for 850 ms with rings and bursts, and the gong shakes the whole stage.</p>
+                    </article>
+                    <article class="subsystem reveal">
+                        <h3>Other controls</h3>
+                        <p>My teammate Max added more ways to play: a fingertip mode, an on-screen phone wand, and a Phone Wand that uses a phone's motion through the browser, including multiplayer.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== 04 MUSIC ==================== -->
+            <section class="case-section" id="music">
+                <p class="case-num">04 &mdash; The music</p>
+                <h2 class="proj-header">Making every movement sound good</h2>
+                <div class="proj-desc">
+                    <p>Our early wand sound wasn't musical enough. I redesigned it around the <strong>C major pentatonic scale</strong>, which has no notes that clash. The wand's height picks one of five chords, and the chord moves up the piano as the wand rises.</p>
+                </div>
+
+                <!-- Height bands: bar heights show where each chord sits -->
+                <div class="bands reveal" aria-label="Wand height to chord map">
+                    <div class="band" style="--h: 20%"><span class="band-chord">C</span><span class="band-range">0&ndash;20%</span></div>
+                    <div class="band" style="--h: 40%"><span class="band-chord">Dsus4</span><span class="band-range">20&ndash;40%</span></div>
+                    <div class="band" style="--h: 60%"><span class="band-chord">C/E</span><span class="band-range">40&ndash;60%</span></div>
+                    <div class="band" style="--h: 80%"><span class="band-chord">Gsus2</span><span class="band-range">60&ndash;80%</span></div>
+                    <div class="band" style="--h: 100%"><span class="band-chord">Am</span><span class="band-range">80&ndash;100%</span></div>
+                </div>
+                <p class="figure-note">Wand height (bottom to top) &rarr; chord. Faster movement makes the chord louder and brighter.</p>
+
+                <div class="proj-desc">
+                    <p><strong>Smooth, not jumpy.</strong> Chords crossfade into each other instead of cutting off. A little tolerance at each boundary, plus a short wait before switching, stops the chord from flickering when the wand hovers between two bands or flicks between extremes. The pitched percussion follows the current chord, so every note stays in the scale.</p>
+                    <p><strong>Themes.</strong> Kids can pick a musical theme: Starlight Parade, Pop, Heavy Metal, Jazz, Soft Rock or Acoustic Hills. Each has its own key, tempo, instruments and stage look. In the final version, every theme plays recordings of real instruments instead of synthesized sounds. Jazz, for example, uses vibraphone, clarinet and a walking trombone bass.</p>
+                    <p><strong>Acoustic Hills.</strong> In this theme the wand plays a lead melody over a band. Height regions map to fixed notes from C4 to C6. A still wand holds its note, and moving within a region adds vibrato and trills. In free play, any note that would clash with the band's chord is moved onto a chord note. It also has a practice mode that shows the next target note.</p>
+                    <p><strong>Drums that cut through.</strong> All music runs through a "ducker": every drum hit dips the music by 9 dB within 10 ms, then lets it recover. The drums stay clear even when the wand is playing loudly.</p>
+                </div>
+            </section>
+
+            <!-- ==================== 05 DRUM COVER ==================== -->
+            <section class="case-section" id="cover">
+                <p class="case-num">05 &mdash; Hardware</p>
+                <h2 class="proj-header">The 3D-printed drum cover</h2>
+                <div class="proj-desc">
+                    <p>A USB keyboard is a cheap, reliable way to get four drum inputs into a laptop. But we didn't want kids to see a keyboard, only big, satisfying buttons. So I designed a cover that hides the whole keyboard under four 88 mm instrument buttons.</p>
+                </div>
+
+                <!-- Interactive 3D model: parts lift apart as you scroll -->
+                <figure class="model-figure reveal">
+                    <div class="model-stage model-stage-wide" data-model3d="./images/wavely/3d/drum-cover.json" data-explode="scroll">
+                        <img src="./images/wavely/cover-render.jpg" alt="3D render of the drum cover with four colored instrument buttons: red bass drum, yellow snare drum, blue triangle and green gong." class="model-fallback">
+                    </div>
+                    <figcaption><span class="tag">3D model</span> Scroll to pull the cover apart: keyboard, cover halves, then each button's three color layers. On a computer, drag to turn it.</figcaption>
+                </figure>
+
+                <h3 class="case-subhead">How a press reaches a key</h3>
+                <div class="proj-desc">
+                    <p>Each button sits on a <strong>flap</strong> cut into the cover's top. A thin strip at the back of the flap bends like a hinge. When a child hits the button, the flap dips a few millimetres, and two small <strong>pegs</strong> underneath press keys in that instrument's area. The flap springs back on its own, and because it's hinged instead of sliding, it can't jam.</p>
+                </div>
+
+                <div class="peg-table reveal">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Button (left to right)</th><th>Pegs press</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="swatch" style="--c: #d92b2b"></span>Bass drum</td><td><kbd>Z</kbd> <kbd>X</kbd></td></tr>
+                            <tr><td><span class="swatch" style="--c: #f2c21b"></span>Snare drum</td><td><kbd>B</kbd> <kbd>M</kbd></td></tr>
+                            <tr><td><span class="swatch" style="--c: #2f6fe0"></span>Triangle</td><td><kbd>/</kbd> <kbd>Enter</kbd></td></tr>
+                            <tr><td><span class="swatch" style="--c: #1fae55"></span>Gong</td><td><kbd>Num 1</kbd> <kbd>Num 3</kbd></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="proj-img-container">
+                    <img src="./images/wavely/key-zones.png" alt="Two keyboard diagrams. Top: the keys colored by instrument, with bass drum on the left, snare in the middle, triangle on the right and the number pad plus space bar as gong. Bottom: the four flaps and 88 mm buttons drawn over the keyboard, with black dots marking where each pair of pegs presses.">
+                </div>
+                <p class="figure-note">Top: which keys play which instrument. Bottom: the flaps (dashed), buttons (solid) and pegs (black dots) over the keyboard.</p>
+
+                <h3 class="case-subhead">A cover that checks itself</h3>
+                <div class="proj-desc">
+                    <p>The cover is generated by a Python script (<code>make_cover.py</code>) from measurements I took of the school keyboard. The script reads the app's key map directly, so the pegs always match the code. It refuses to build if a peg would press another instrument's key or a modifier key like Shift, if a button doesn't fit its flap, or if a fully pressed flap could touch a neighboring key.</p>
+                </div>
+
+                <div class="spec-grid" data-stagger>
+                    <div class="spec reveal"><span>Keyboard</span><strong>417 &times; 126 mm</strong></div>
+                    <div class="spec reveal"><span>Key spacing</span><strong>19.05 mm</strong></div>
+                    <div class="spec reveal"><span>Key-top height</span><strong>17&ndash;19 mm</strong></div>
+                    <div class="spec reveal"><span>Button size</span><strong>88 mm</strong></div>
+                    <div class="spec reveal"><span>Peg lengths</span><strong>6 for tuning</strong></div>
+                    <div class="spec reveal"><span>Cover halves</span><strong>2, joined by dovetails</strong></div>
+                </div>
+
+                <h3 class="case-subhead">Measure, test, print, fix</h3>
+                <ol class="process" data-stagger>
+                    <li class="reveal"><strong>Measure.</strong> I measured the keyboard's size, the key heights, and the positions of specific keys from its edges, then fed them into the script.</li>
+                    <li class="reveal"><strong>Fit test.</strong> Before the long prints, I printed thin 0.6 mm templates with a hole over every peg position. On the left side, every hole landed over the right key.</li>
+                    <li class="reveal"><strong>Print.</strong> The two cover halves and the four buttons were printed on a Prusa Core One. The buttons have raised instrument pictures, so they work even in one color.</li>
+                    <li class="reveal"><strong>Fix the cable notch.</strong> The printed notch for the keyboard cable didn't line up with where the cable came out. Reprinting would have taken hours, so I widened the notch by hand. The plastic cracked a little next to the cut, but it didn't affect the buttons.</li>
+                    <li class="reveal"><strong>Assemble.</strong> I attached the buttons with hot glue in the right order (bass, snare, triangle, gong from left to right), keeping glue off the hinge strips so the flaps can still bend.</li>
+                    <li class="reveal"><strong>Match the code.</strong> After teammates' code changes, the keys the app expected no longer matched the cover's pegs. I checked the key map against the cover and fixed it so each button plays its own instrument on the live site.</li>
+                </ol>
+
+                <div class="proj-gallery">
+                    <img src="./images/wavely/printer.jpg" alt="Prusa Core One 3D printer labeled P7 in the makerspace, with an empty textured print sheet.">
+                    <img src="./images/wavely/buttons-and-pegs.jpg" alt="The four instrument buttons sitting in the red and blue cover halves, with a USB cable and a small pile of white printed pegs next to it.">
+                    <img src="./images/wavely/cable-notch-side.jpg" alt="Side view of the blue cover half with the keyboard cable passing through the hand-widened notch.">
+                    <img src="./images/wavely/cable-notch-top.jpg" alt="Looking down the side of the cover held in a hand, with the white keyboard cable coming out through the notch.">
+                    <img src="./images/wavely/notch-cracks.jpg" alt="Close-up of the blue cover's side wall showing two small cracks next to the notch that was cut wider by hand.">
+                    <img src="./images/wavely/button-designs.png" alt="The four button designs rendered in color: red bass drum, yellow snare drum with crossed sticks, blue triangle with beater and green gong in its frame.">
+                </div>
+            </section>
+
+            <!-- ==================== 06 ROBOT GONG ==================== -->
+            <section class="case-section" id="gong">
+                <p class="case-num">06 &mdash; Robotics</p>
+                <h2 class="proj-header">A robot that hits a real gong</h2>
+                <div class="proj-desc">
+                    <p>To connect the screen to the real world, a LEGO SPIKE Prime robot strikes a physical gong. At first, the robot swung when its force sensor was pressed. We then changed it so pressing the gong button on the drum cover triggers the robot through the app over USB (Max built the USB connection).</p>
+                    <p>Here is the robot's original MicroPython program. It moves motor B into position, swings motor D to strike the gong, then returns both motors to their starting positions:</p>
+                </div>
+
+                <div class="proj-code">
+                    <h3>Code: gong robot (force sensor version)</h3>
+                    <pre><code># Setup: motor B is on port B, motor D is on port D,
+# and the force sensor is on port F.
+from hub import port
+import runloop
+import motor
+import force_sensor
+
+SPEED = 360  # degrees per second
+
+async def main():
+    # Treat each motor's position at startup as 0 degrees.
+    motor.reset_relative_position(port.B, 0)
+    motor.reset_relative_position(port.D, 0)
+
+    while True:
+        # Wait for the force sensor to be pressed.
+        while not force_sensor.pressed(port.F):
+            await runloop.sleep_ms(10)
+
+        await motor.run_to_relative_position(port.B, 180, SPEED)
+        await runloop.sleep_ms(300)
+        await motor.run_to_relative_position(port.D, -90, SPEED)  # strike
+        await runloop.sleep_ms(100)
+        await motor.run_to_relative_position(port.D, 90, SPEED)
+        await runloop.sleep_ms(500)
+
+        # Return both motors to their starting positions.
+        await motor.run_to_relative_position(port.B, 0, SPEED)
+        await motor.run_to_relative_position(port.D, 0, SPEED)
+
+        # Wait for release before accepting another press.
+        while force_sensor.pressed(port.F):
+            await runloop.sleep_ms(10)
+
+runloop.run(main())</code></pre>
+                </div>
+            </section>
+
+            <!-- ==================== 07 TESTING ==================== -->
+            <section class="case-section" id="testing">
+                <p class="case-num">07 &mdash; Testing with kids</p>
+                <h2 class="proj-header">What the kids taught us</h2>
+                <div class="proj-desc">
+                    <p>We tested the prototype with kids, and their reactions changed what we built next.</p>
+                </div>
+
+                <div class="findings" data-stagger>
+                    <div class="finding reveal">
+                        <p class="finding-label">We saw</p>
+                        <p>The wand music drowned out the drums. The kids could clearly see the robot hit the gong, but the other buttons didn't feel like they did much.</p>
+                        <p class="finding-label">So we</p>
+                        <p>Switched every theme to real recorded drums, balanced their volumes from measured peaks, added the ducker, and made each hit pop up a big picture of its instrument.</p>
+                    </div>
+                    <div class="finding reveal">
+                        <p class="finding-label">We saw</p>
+                        <p>The kids loved the buttons, and liked Acoustic Hills because it gave them more control.</p>
+                        <p class="finding-label">So we</p>
+                        <p>Built <strong>Drum Tiles</strong>: tiles fall toward the four buttons in the same order as the cover, and kids hit or hold the matching button in time with the Acoustic Hills band. It never ends, timing is generous (&plusmn;130 ms for "perfect", &plusmn;260 ms for "good"), and holds never count against a child.</p>
+                    </div>
+                    <div class="finding reveal">
+                        <p class="finding-label">They asked for</p>
+                        <p>Themes behind the music: Kitty Candyland, bees bouncing on honeycomb trampolines, fairy land and sharks.</p>
+                        <p class="finding-label">So we</p>
+                        <p>Added <strong>picture worlds</strong> for the stage: Kitty Candyland, Honeycomb Bounce, Fairy Land and Shark Reef.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 08 TIMELINE ==================== -->
+            <section class="case-section" id="timeline">
+                <p class="case-num">08 &mdash; Build timeline</p>
+                <h2 class="proj-header">80+ commits in three weeks</h2>
+                <div class="proj-desc">
+                    <p>We tracked every change in a shared GitHub repository. These are the main milestones from its history.</p>
+                </div>
+
+                <!-- The line fills in as you scroll (site.js sets --fill) -->
+                <ol class="timeline">
+                    <li class="reveal">
+                        <time>Nov 18</time>
+                        <h3>Foundation and first wand tracking</h3>
+                        <p>Max set up the app's structure (React, TypeScript, Tone.js and Canvas) with separate tracking, percussion, audio and visuals modules. The webcam could follow a green wand tip.</p>
+                    </li>
+                    <li class="reveal">
+                        <time>Nov 20</time>
+                        <h3>First playable version</h3>
+                        <p>Musical themes, fingertip control, picking the wand color from the live camera view, drum loops and gesture-controlled music. The first playable build went live.</p>
+                    </li>
+                    <li class="reveal is-mine">
+                        <time>Nov 30</time>
+                        <h3>Pentatonic chords and Acoustic Hills</h3>
+                        <p>I added the height-driven C major pentatonic chords, turned the themes into five different "musical toys", made tracking more reliable, and built Acoustic Hills.</p>
+                    </li>
+                    <li class="reveal is-mine">
+                        <time>Dec 2</time>
+                        <h3>Kid-friendly drums</h3>
+                        <p>I mapped the whole keyboard into four drum areas, added mash-proofing, and built Play Along, Copy Me and Loop Maker modes.</p>
+                    </li>
+                    <li class="reveal">
+                        <time>Dec 4</time>
+                        <h3>New stage and sound</h3>
+                        <p>Inka made changes to the music. Max published the hand-inked animated stages, the gradual color reveal, violin and pipe organ for Acoustic Hills, and faster webcam tracking.</p>
+                    </li>
+                    <li class="reveal is-mine">
+                        <time>Dec 5</time>
+                        <h3>Drum cover and robot gong</h3>
+                        <p>I added the printed drum cover and split the keys evenly between the four buttons. The SPIKE Prime gong started working over USB.</p>
+                    </li>
+                    <li class="reveal is-mine">
+                        <time>Dec 9</time>
+                        <h3>Changes from kid testing</h3>
+                        <p>I added Drum Tiles, picture worlds, louder recorded drums with ducking, and recorded instruments for every theme. Max shipped the multiplayer Phone Wand.</p>
+                    </li>
+                </ol>
+                <p class="figure-note"><span class="legend-dot"></span> Blue dots mark milestones I led.</p>
+            </section>
+
+            <!-- ==================== 09 TEAM ==================== -->
+            <section class="case-section" id="team">
+                <p class="case-num">09 &mdash; Team and tools</p>
+                <h2 class="proj-header">Who did what</h2>
+
+                <div class="team" data-stagger>
+                    <article class="member reveal is-me">
+                        <h3>Piyawat Kongboonma <span>(me)</span></h3>
+                        <p>Music engine for the wand (pentatonic chords), Acoustic Hills, kid-friendly drum modes, Drum Tiles, picture worlds, recorded instruments and drum mixing. Designed, printed and assembled the drum cover.</p>
+                    </article>
+                    <article class="member reveal">
+                        <h3>Max Coe</h3>
+                        <p>App foundation and module structure, webcam tracking, musical themes, animated stages, the SPIKE Prime USB connection, and the Phone Wand.</p>
+                    </article>
+                    <article class="member reveal">
+                        <h3>Inka Clarke</h3>
+                        <p>Changes to the music.</p>
+                    </article>
+                </div>
+
+                <h3 class="case-subhead">Tools</h3>
+                <ul class="chips">
+                    <li>React</li><li>TypeScript</li><li>Tone.js (Web Audio)</li><li>HTML Canvas</li><li>Webcam color tracking</li><li>Python (cover generator)</li><li>PrusaSlicer</li><li>Prusa Core One</li><li>LEGO SPIKE Prime</li><li>MicroPython</li><li>GitHub</li><li>Claude Code</li>
+                </ul>
+
+                <!-- PLACEHOLDER: add photos/video of the full setup and a    -->
+                <!-- short reflection after demo day. Delete this note after. -->
+                <div class="callout callout-soft reveal">
+                    <p class="callout-label">Coming after demo day</p>
+                    <p>Photos and video of the full setup (projector, wand, drum cover and gong robot), plus my reflection on what worked and what I would change.</p>
+                </div>
+            </section>
+
+            <nav class="proj-pager" aria-label="More projects">
+                <a class="prev" href="./project11.html"><span>&larr; Previous</span><strong>Reinforcement Learning</strong></a>
+                <a class="next" href="./index.html#work"><span>Back to &rarr;</span><strong>All projects</strong></a>
+            </nav>
         </div>
-
-        <div class="proj-img-container">
-            <img src="./images/fruit_scanner/back-view.jpeg" alt="Back of the same build on a wooden table, showing the yellow underside of the hub, the pink frame, and the two sensors connected by cables.">
-        </div>
-
-        <div class="proj-desc">
-            <p>Here is the part of the code that runs when I press the right button in inference mode. It finds the distance from the new reading to every saved example, then the three nearest examples vote on the result.</p>
-        </div>
-
-        <div class="proj-code">
-            <h3>Code:</h3>
-            <pre><code>
-# Read the object as a point in red-green-blue space.
-red, green, blue, intensity = color_sensor.rgbi(port.E)
-
-# Find the squared 3D distance to every saved example.
-# Squared distances preserve which examples are nearest.
-distances = []
-for example in examples:
-    red_difference = red - example[0]
-    green_difference = green - example[1]
-    blue_difference = blue - example[2]
-
-    distance = (
-        red_difference * red_difference
-        + green_difference * green_difference
-        + blue_difference * blue_difference
-    )
-    distances.append((distance, example[3]))
-
-# Put the nearest saved examples first.
-distances.sort()
-
-# The 3 nearest examples vote on the result.
-apple_votes = 0
-banana_votes = 0
-for neighbor_number in range(3):
-    if distances[neighbor_number][1] == "apple":
-        apple_votes += 1
-    else:
-        banana_votes += 1
-
-# Display the winning fruit and play its sound.
-if apple_votes &gt; banana_votes:
-    await light_matrix.write("APPLE")
-    await sound.beep(APPLE_SOUND_HZ, SOUND_LENGTH_MS)
-else:
-    await light_matrix.write("BANANA")
-    await sound.beep(BANANA_SOUND_HZ, SOUND_LENGTH_MS)
-
-</code></pre></div>
-
-        <div class="proj-video-container">
-            <iframe src="https://www.youtube.com/embed/su3ZhsTguGM" title="Fruit scanner demonstration video" allowfullscreen></iframe>
-        </div>
-
     </div>
-    <!-- End Project Information -->
 
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
 </body>
 </html>
