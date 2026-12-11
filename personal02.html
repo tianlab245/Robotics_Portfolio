@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Personal Project 02: Stock News Desk | Piyawat Kongboonma</title>
+    <meta name="description" content="A free web app where anyone can type in the stocks they follow and see prices, news, earnings dates, dividends, analyst ratings, ratios and simple valuations in one place.">
+    <link rel="stylesheet" href="./project.css">
+    <script src="./site.js" defer></script>
+</head>
+<body class="case-page">
+
+    <!-- Header and Navigation Section -->
+    <header class="header">
+        <a href="./index.html" class="name"><span class="mark">PK</span><span class="full">Piyawat Kongboonma</span></a>
+        <nav class="navbar">
+            <a href="./index.html#work">Work</a>
+            <a href="./project12.html">Wavely</a>
+            <a href="./about.html">About</a>
+        </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- HERO (reuses the case-study blocks from project.css)          -->
+    <!-- ============================================================ -->
+    <section class="case-hero">
+        <div class="case-hero-inner">
+            <a class="proj-back on-dark" href="./index.html#personal">&larr; Personal projects</a>
+            <p class="proj-eyebrow">Personal project 02 &middot; Web app &middot; Outside of class</p>
+            <h1 class="case-title">Stock News Desk</h1>
+            <p class="case-tagline">The news and numbers for the stocks you follow, on one page.</p>
+            <p class="case-lede">I started this as a page to keep up with my own investments: the news, earnings dates, dividends and what analysts think, without opening five different sites. Then I turned it into a public version that anyone can use with their own list of stocks, built so it costs nothing to run.</p>
+            <dl class="facts" data-stagger>
+                <div class="reveal"><dt>Goal</dt><dd>One page for the news and numbers behind any list of stocks</dd></div>
+                <div class="reveal"><dt>When</dt><dd>December 2026</dd></div>
+                <div class="reveal"><dt>Made with</dt><dd>HTML, CSS, JavaScript, Vercel serverless functions, Finnhub API, Claude Code</dd></div>
+                <div class="reveal"><dt>Status</dt><dd>Live and free to use</dd></div>
+            </dl>
+            <div class="case-hero-media">
+                <figure class="case-shot reveal">
+                    <img src="./images/stock_news_desk/hero.png" alt="The Stock News Desk watchlist tab: a ticker input with AAPL, MSFT and KO, a dark globe with a pin on the United States, and a table of prices, day changes, 52-week ranges and market caps." data-zoom>
+                    <figcaption>The watchlist tab</figcaption>
+                </figure>
+            </div>
+            <div class="case-links reveal">
+                <a href="https://stocknewsupdate.vercel.app/" target="_blank" rel="noopener" class="case-link">Try it <span aria-hidden="true">&nearr;</span></a>
+                <a href="https://github.com/tianlab245/Stock-News-Update" target="_blank" rel="noopener" class="case-link">Code on GitHub <span aria-hidden="true">&nearr;</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BODY: sticky contents on the left, sections right             -->
+    <!-- ============================================================ -->
+    <div class="case-layout">
+        <aside class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+                <li><a href="#why">Why I built it</a></li>
+                <li><a href="#features">What it does</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#free">Keeping it free</a></li>
+                <li><a href="#private">Two versions</a></li>
+            </ol>
+        </aside>
+
+        <div class="case-body">
+
+            <!-- ==================== 01 WHY ==================== -->
+            <section class="case-section" id="why">
+                <p class="case-num">01 &mdash; Why I built it</p>
+                <h2 class="proj-header">Too many tabs to follow a few stocks</h2>
+                <div class="proj-desc">
+                    <p>Keeping up with a handful of stocks meant checking my brokerage app for prices, news sites for headlines, and other pages for earnings dates, dividends and analyst ratings. I wanted one page that pulled all of it together and explained the numbers in plain words.</p>
+                    <p>I built it with Claude Code as my coding assistant. I decided what the page should show, how it should look and what had to stay private, and Claude wrote most of the code from those directions.</p>
+                </div>
+            </section>
+
+            <!-- ==================== 02 FEATURES ==================== -->
+            <section class="case-section" id="features">
+                <p class="case-num">02 &mdash; What it does</p>
+                <h2 class="proj-header">Seven tabs, one list of stocks</h2>
+                <div class="proj-desc">
+                    <p>Visitors type in the tickers they follow. The list is saved in their own browser, so there are no accounts, and a Share button makes a link that opens the same list on another device.</p>
+                </div>
+                <div class="spec-grid" data-stagger>
+                    <div class="spec reveal"><span>Watchlist</span><strong>Price, day change, 52-week range, and a globe that pins where each company is based</strong></div>
+                    <div class="spec reveal"><span>Today</span><strong>Major index funds and market news</strong></div>
+                    <div class="spec reveal"><span>Coming up</span><strong>Earnings dates, and the next dividend estimated from past payments</strong></div>
+                    <div class="spec reveal"><span>News</span><strong>The last week of headlines for each company</strong></div>
+                    <div class="spec reveal"><span>Analysts</span><strong>How many analysts say buy, hold or sell, and how that changed</strong></div>
+                    <div class="spec reveal"><span>Ratios</span><strong>P/E, margins, debt and more, each with a one-line explanation</strong></div>
+                    <div class="spec reveal"><span>Value</span><strong>Discounted cash flow, dividend discount and comparables, with assumptions you can change</strong></div>
+                </div>
+
+                <div class="proj-img-container">
+                    <img src="./images/stock_news_desk/value.png" alt="The Value tab for Apple, Microsoft and Coca-Cola: each card shows the market price beside a discounted cash flow, dividend model and comparables estimate, with the assumptions behind each written underneath." loading="lazy" data-zoom>
+                </div>
+                <p class="figure-note">The Value tab. Each estimate lists its inputs, so a visitor can see why the models disagree.</p>
+            </section>
+
+            <!-- ==================== 03 HOW ==================== -->
+            <section class="case-section" id="how">
+                <p class="case-num">03 &mdash; How it works</p>
+                <h2 class="proj-header">A static page and two small server functions</h2>
+                <div class="proj-desc">
+                    <p>The page is one HTML file with plain JavaScript. All the math, like the valuation models and the dividend estimates, runs in the visitor's browser. The page never talks to the data sources directly: it asks two small serverless functions on Vercel, which add the API key, allow only a fixed list of requests, and pass the answer back.</p>
+                </div>
+
+                <!-- System diagram built from plain HTML boxes -->
+                <div class="diagram reveal" role="img" aria-label="System diagram. The visitor's browser runs the page and saves their list of tickers. It calls two serverless functions on Vercel, which hold the API key and cache answers. They get data from the Finnhub API and from Yahoo Finance, with Stooq as a backup.">
+                    <div class="diagram-col">
+                        <p class="diagram-label">Browser</p>
+                        <div class="node node-accent"><strong>Web page</strong><span>tabs, charts, math</span></div>
+                        <div class="node"><strong>Ticker list</strong><span>saved in the browser</span></div>
+                    </div>
+                    <div class="diagram-arrow" aria-hidden="true"></div>
+                    <div class="diagram-col diagram-core">
+                        <p class="diagram-label">Vercel functions</p>
+                        <div class="node node-dark"><strong>/api/finnhub</strong><span>hides the key, allow-list</span></div>
+                        <div class="node node-dark"><strong>/api/history</strong><span>prices and dividends</span></div>
+                        <div class="node node-dark"><strong>Edge cache</strong><span>shared between visitors</span></div>
+                    </div>
+                    <div class="diagram-arrow" aria-hidden="true"></div>
+                    <div class="diagram-col">
+                        <p class="diagram-label">Data</p>
+                        <div class="node"><strong>Finnhub</strong><span>quotes, news, ratings, ratios</span></div>
+                        <div class="node"><strong>Yahoo Finance</strong><span>one year of prices</span></div>
+                        <div class="node"><strong>Stooq</strong><span>backup for prices</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 04 FREE ==================== -->
+            <section class="case-section" id="free">
+                <p class="case-num">04 &mdash; Keeping it free</p>
+                <h2 class="proj-header">No AI calls and no paid data</h2>
+                <div class="proj-desc">
+                    <p>My own first version was refreshed each day by an AI assistant, which uses up credits. For a public site that anyone can open, that would not work. So the public version calls no AI at all: every number comes from a free data API and is computed in code.</p>
+                    <p>Finnhub's free plan allows 60 requests a minute. To stay under it, the server functions cache each answer at Vercel's edge, for 60 seconds for prices and up to a day for company profiles, so many visitors looking at the same stock share one request. The page also sends at most four requests at a time and waits and retries if the limit is hit.</p>
+                </div>
+            </section>
+
+            <!-- ==================== 05 PRIVATE ==================== -->
+            <section class="case-section" id="private">
+                <p class="case-num">05 &mdash; Two versions</p>
+                <h2 class="proj-header">A public page and a private one</h2>
+                <div class="proj-desc">
+                    <p>I kept two versions. My private page reads my own brokerage account and also shows my portfolio's performance and risk. The public page has none of that: it only shows market data for the stocks a visitor types in, and its code and repository hold none of my account details.</p>
+                </div>
+                <ul class="chips">
+                    <li>HTML and CSS</li><li>JavaScript</li><li>REST APIs</li><li>Serverless functions</li><li>Caching</li><li>Rate limits</li><li>Vercel</li><li>Financial ratios</li><li>Valuation models</li><li>AI-assisted coding</li>
+                </ul>
+            </section>
+
+            <nav class="proj-pager" aria-label="More projects">
+                <a class="prev" href="./personal01.html"><span>&larr; Personal project</span><strong>L1 Rocket</strong></a>
+                <a class="next" href="./index.html#personal"><span>Back to &rarr;</span><strong>Personal projects</strong></a>
+            </nav>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>&copy; 2026 Piyawat Kongboonma</span>
+            <a href="./index.html#work">Back to all projects</a>
+        </div>
+    </footer>
+</body>
+</html>
